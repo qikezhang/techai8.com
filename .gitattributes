@@ -1,0 +1,3 @@
+# Preserve source-verified historical Markdown and vendored license bytes.
+docs/archive/legacy-tech-media-2025/PROJECT-STATUS.md whitespace=-blank-at-eol
+docs/design/sprint-01/assets/instrument-serif-OFL.txt whitespace=-blank-at-eol

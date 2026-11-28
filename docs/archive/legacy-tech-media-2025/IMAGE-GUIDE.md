@@ -1,3 +1,13 @@
+> ARCHIVED — LEGACY REFERENCE ONLY
+>
+> Archived on: 2026-11-27
+> Original path: `/IMAGE-GUIDE.md`
+> Source commit: `e1a9681`
+> Original date: 2025-08-22
+> Current replacement: [WORLDVIEW documentation](../../design/CONTENT-ART-DIRECTION.md)
+
+---
+
 # 📸 图片管理指南
 
 本指南介绍如何在Hugo网站中有效管理和使用图片。

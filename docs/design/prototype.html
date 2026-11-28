@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TECHAI8 ∞ — WORLDVIEW design prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171b19;
+      --paper: #f5f3ed;
+      --white: #fff;
+      --moss: #405c4a;
+      --mist: #e5eae4;
+      --rule: #d1d4ca;
+      --muted: #505b53;
+      --amber: #c49a68;
+      --serif: Georgia, "Times New Roman", serif;
+      font: 16px/1.55 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    a { color: var(--moss); text-underline-offset: .25em; }
+    :focus-visible { outline: 3px solid #882f28; outline-offset: 4px; }
+    .skip { position: absolute; left: 1rem; top: -4rem; background: var(--white); padding: .5rem; }
+    .skip:focus { top: .5rem; z-index: 1; }
+    .wrap { width: min(100% - 88px, 1280px); margin-inline: auto; }
+    .masthead { border-bottom: 1px solid var(--rule); }
+    .header { min-height: 80px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .wordmark { display: inline-flex; gap: 10px; align-items: center; font-size: 1.08rem; font-weight: 820; letter-spacing: .1em; color: var(--ink); text-decoration: none; }
+    .mark { display: inline-grid; justify-items: center; align-content: center; width: 20px; height: 26px; color: currentColor; }
+    .mark::before, .mark::after { content: ""; display: block; border: 2px solid; border-radius: 50%; width: 9px; height: 8px; }
+    .mark::after { width: 13px; height: 9px; margin-top: -2px; margin-left: 2px; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
+    .nav a { color: inherit; text-decoration: none; font-size: .91rem; padding-block: 8px; }
+    .nav a[aria-current] { text-decoration: underline; color: var(--moss); }
+    main { padding-block: 48px 72px; min-height: 73vh; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -.038em; }
+    h1 { font-size: clamp(2.6rem, 5vw, 4.45rem); max-width: 18ch; }
+    h2 { font-size: clamp(1.85rem, 3vw, 2.7rem); }
+    h3 { font-size: 1.07rem; }
+    .label { display: block; color: var(--moss); text-transform: uppercase; letter-spacing: .12em; font-weight: 750; font-size: .78rem; }
+    .muted, small { color: var(--muted); }
+    .lead { max-width: 44ch; font-size: 1.12rem; color: var(--muted); }
+    .stack > * + * { margin-top: 14px; }
+    .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 48px; }
+    .block { margin-top: 38px; padding-top: 23px; border-top: 1px solid var(--rule); }
+    .action { display: inline-block; background: var(--moss); color: var(--white); padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 680; }
+    .action + a { margin-left: 12px; }
+    .frame { position: relative; display: grid; align-items: end; aspect-ratio: 16/9; padding: 16px; border-radius: 8px; overflow: hidden; color: var(--paper); background: #273b32; isolation: isolate; }
+    .frame::before, .frame::after { content: ""; position: absolute; z-index: -1; inset: 18% -12% -40%; border: 1px solid #73877a; border-radius: 48%; transform: rotate(-15deg); }
+    .frame::after { inset: 38% -18% -50%; border-color: #aab8aa; transform: rotate(9deg); }
+    .frame small { justify-self: start; color: var(--paper); background: var(--ink); padding: 2px 7px; font-size: .75rem; }
+    .frame.night { background: #242b34; }
+    .frame.day { background: #494439; }
+    .features, .cards, .directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+    .card, .panel { padding: 18px; background: var(--white); border: 1px solid var(--rule); border-radius: 8px; }
+    .card .frame { margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+    .chips li { background: var(--mist); padding: 4px 10px; border-radius: 4px; }
+    .field { display: grid; gap: 4px; min-width: 0; font-weight: 650; }
+    input, select, button { font: inherit; }
+    input, select { width: 100%; min-height: 42px; padding: 7px 8px; color: var(--ink); border: 1px solid var(--moss); border-radius: 5px; background: var(--white); }
+    button { border: 1px solid var(--moss); border-radius: 5px; background: var(--paper); color: var(--moss); padding: 7px 12px; cursor: pointer; font-weight: 650; }
+    .filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; gap: 14px; }
+    .status-line { min-height: 1.5em; margin-top: 12px; }
+    .passport-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .passport-body { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    details { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+    summary { font-weight: 650; cursor: pointer; }
+    details p { margin-top: 8px; }
+    .measure { max-width: 720px; margin-inline: auto; }
+    .price { display: block; font: 2.6rem/1.2 var(--serif); color: var(--ink); }
+    .studio { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 36px; }
+    .studio h1 { font: 750 clamp(2.2rem, 4vw, 3.25rem)/1.1 system-ui, sans-serif; letter-spacing: -.04em; }
+    .studio nav { padding: 18px 0 18px 18px; border-left: 3px solid var(--moss); }
+    .studio nav ul { list-style: none; padding: 0; }
+    .studio nav li { padding: 6px 0; }
+    .order { margin-top: 20px; padding: 20px; border-top: 4px solid var(--moss); }
+    .order ol { display: flex; flex-wrap: wrap; gap: 8px 30px; padding-left: 24px; }
+    .order [aria-current] { font-weight: 750; color: var(--moss); }
+    .logo-example { min-height: 122px; display: grid; place-content: center; grid-auto-flow: column; align-items: center; gap: 14px; background: white; color: black; border: 1px solid var(--rule); margin-bottom: 12px; font-weight: 800; letter-spacing: .11em; }
+    .logo-example.inverse { color: white; background: black; }
+    .mark.large { scale: 1.42; margin: 5px; }
+    .mark.film::before, .mark.film::after { border-radius: 3px; width: 14px; height: 10px; }
+    .mark.film::after { margin-left: 0; }
+    .mark.line { transform: rotate(73deg); }
+    .mark.line::before { margin-right: 4px; }
+    .mark.line::after { margin-left: 0; width: 11px; }
+    footer { border-top: 1px solid var(--rule); padding-block: 20px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 48px, 1280px); }
+      .header { flex-wrap: wrap; gap: 8px; padding-block: 14px; }
+      .nav { gap: 0 16px; }
+      .split { gap: 26px; }
+      .studio { grid-template-columns: minmax(0, 160px) minmax(0, 1fr); gap: 20px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .header { align-items: flex-start; flex-direction: column; }
+      .nav a { padding: 8px 0; }
+      main { padding-block: 28px 48px; }
+      .split, .features, .cards, .directions, .passport-body, .studio { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .passport-hero > .frame { grid-row: 2; }
+      .filters { grid-template-columns: minmax(0, 1fr); }
+      .filters button { justify-self: start; }
+      .studio nav { padding-block: 0; }
+      .studio nav ul { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0; }
+      .block { margin-top: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap header">
+      <a class="wordmark" href="#home"><span class="mark" aria-hidden="true"></span>TECHAI8</a>
+      <nav aria-label="Prototype pages" class="nav">
+        <a href="#home">Home</a><a href="#discover">Discover</a><a href="#passport">Passport</a>
+        <a href="#stories">Stories</a><a href="#vip">For Creators</a><a href="#studio">Studio</a><a href="#brand">Brand directions</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="home" data-view>
+      <div class="split">
+        <div class="stack">
+          <span class="label">WORLDVIEW by TECHAI8</span>
+          <h1>Discover What Others Miss.</h1>
+          <p class="lead">Independent video discovery. Explore distinct works of atmosphere, sound and slow cinema.</p>
+          <p><a class="action" href="#discover">Explore films</a><a href="#passport">View sample passport</a></p>
+        </div>
+        <div class="frame"><small>Cover placement · 16:9</small></div>
+      </div>
+      <div class="block">
+        <h2>Featured discovery</h2>
+        <div class="features">
+          <article class="card stack"><h3><a href="#passport">After the Rain</a></h3><p>Sample feature layout</p></article>
+          <article class="card stack"><h3><a href="#discover">Hidden Gems</a></h3><p>Explore selection and discovery reasons</p></article>
+          <article class="card stack"><h3><a href="#stories">Creator Stories</a></h3><p>Read the story behind a work</p></article>
+        </div>
+      </div>
+      <div class="block stack">
+        <h2>Explore by scene</h2>
+        <ul class="chips"><li>Café &amp; Social</li><li>Study &amp; Focus</li><li>Meeting &amp; Conversation</li><li>Meditation</li><li>Sleep</li><li>Nap</li></ul>
+        <p><a href="#discover">Browse the scene filters</a></p>
+      </div>
+      <div class="block stack">
+        <h2>How we discover</h2>
+        <p class="lead">AI analysis, human experience, and editorial review, with sources and coverage visible in each passport.</p>
+        <p><a href="#vip">Explore Video Story VIP</a></p>
+      </div>
+    </section>
+    <section id="discover" data-view hidden>
+      <div class="stack"><span class="label">WORLDVIEW</span><h1>Discover</h1><p class="lead">Browse sample films by the setting you have in mind.</p></div>
+      <form id="discovery-form" class="block filters" role="search">
+        <label class="field">Search titles<input id="film-query" type="search" placeholder="Search sample films"></label>
+        <label class="field">Scene<select id="scene">
+          <option value="">All scenes</option><option>Café &amp; Social</option><option>Study &amp; Focus</option>
+          <option>Meeting &amp; Conversation</option><option>Meditation</option><option>Sleep</option><option>Nap</option>
+        </select></label>
+        <button type="reset">Clear filters</button>
+      </form>
+      <p id="result-count" class="status-line" role="status"></p>
+      <div class="cards">
+        <article class="card stack" data-film="After the Rain" data-scenes="Study &amp; Focus|Meditation"><div class="frame"><small>Sample cover</small></div><h3><a href="#passport">After the Rain</a></h3><p>Quiet pacing, structured for a focus-session sample.</p></article>
+        <article class="card stack" data-film="Before Dawn" data-scenes="Sleep|Nap"><div class="frame night"><small>Sample cover</small></div><h3>Before Dawn</h3><p>Low-light placement for the sleep scene.</p></article>
+        <article class="card stack" data-film="The Corner Table" data-scenes="Café &amp; Social|Meeting &amp; Conversation"><div class="frame day"><small>Sample cover</small></div><h3>The Corner Table</h3><p>Social-scene layout for a film card.</p></article>
+      </div>
+    </section>
+    <section id="passport" data-view hidden>
+      <div class="split passport-hero">
+        <div class="frame"><small>Video cover and playback placement · 16:9</small></div>
+        <div class="stack">
+          <span class="label">Video Passport · Layout sample</span>
+          <h1>After the Rain</h1>
+          <p class="lead">A sample work record in the WORLDVIEW archive.</p>
+          <ul class="chips"><li>Study &amp; Focus</li><li>Meditation</li></ul>
+          <p class="muted">Official playback and creator credit appear here when the work is cleared.</p>
+        </div>
+      </div>
+      <div class="block passport-body">
+        <div class="stack">
+          <h2>Video intelligence</h2>
+          <p class="muted">Eight dimensions and their sources. Findings are empty in this layout sample.</p>
+          <details open><summary>Visual identity</summary><p>Not Assessed · Timecode and coverage appear alongside each reviewed finding.</p></details>
+          <details><summary>Audio identity</summary><p>Not Assessed · Source and listening range.</p></details>
+          <details><summary>Temporal experience</summary><p>Not Assessed · Sequence and change over time.</p></details>
+          <details><summary>Artistic originality</summary><p>Not Assessed · Editorial context and attribution.</p></details>
+          <details><summary>Emotional experience</summary><p>Not Assessed · Evidence and study coverage.</p></details>
+          <details><summary>Scene suitability</summary><p>Not Assessed · Applicable contexts and limitations.</p></details>
+          <details><summary>Production quality</summary><p>Not Assessed · Media checks and range.</p></details>
+          <details><summary>Discovery potential</summary><p>Not Assessed · Date, exposure and editorial context.</p></details>
+          <p><a href="#stories">See creator story layout</a></p>
+        </div>
+        <aside class="panel stack" aria-label="Evidence and disclosures">
+          <h3>Sources &amp; disclosures</h3>
+          <p>Publication lists the source, evidence range, authorisation and review state.</p>
+          <p>First-party pilots, paid creator commissions and compensated research are disclosed when applicable.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="stories" data-view hidden>
+      <article class="measure stack">
+        <span class="label">Creator Stories · Layout sample</span>
+        <h1>How a slow film takes shape.</h1>
+        <div class="frame night"><small>Story image placement · 16:9</small></div>
+        <h2>The creative process</h2><p>Verified creator responses and production context appear in this section.</p>
+        <h2>Audience experience</h2><p>Permissioned excerpts, research coverage and compensation are recorded alongside the story.</p>
+        <p><a class="action" href="#passport">Read the sample passport</a></p>
+      </article>
+    </section>
+    <section id="vip" data-view hidden>
+      <div class="split">
+        <div class="stack"><span class="label">Video Story VIP</span><h1>Your Video Deserves More Than a View Count.</h1><p class="lead">Video intelligence, one audience study, a creator story, an original article and a public Video Passport.</p><p><a class="action" href="#passport">View sample passport</a></p></div>
+        <div class="panel stack"><h2>Service price</h2><p><span class="price">US$3.99</span> First eligible video, once per creator account</p><p><span class="price">US$10.00</span> Per additional video</p><p class="muted">Discovery and ranking remain editorial. Checkout is outside this prototype.</p></div>
+      </div>
+      <div class="block stack"><h2>From submission to passport</h2><p>Submit the work, provide source permissions, review the facts and receive your public passport.</p><p><a href="#studio">See the Studio workflow</a></p></div>
+    </section>
+    <section id="studio" data-view hidden>
+      <div class="studio">
+        <nav aria-label="Studio sections">
+          <span class="label">Creator Studio</span>
+          <ul><li>Dashboard</li><li>Orders</li><li>Reports</li><li>Billing</li><li>Profile &amp; Consent</li></ul>
+        </nav>
+        <div class="stack">
+          <span class="label">Sample account</span><h1>Your production desk</h1>
+          <article class="panel order stack">
+            <h2>After the Rain</h2>
+            <p>Sample order · Editorial review</p>
+            <ol aria-label="Order progress"><li>Submitted</li><li>Analysis</li><li>Research</li><li aria-current="step">Editorial review</li><li>Publish</li></ol>
+            <details><summary>Review next step</summary><p>Check the facts and confirm permissions on your draft. A team decision is recorded before publication.</p></details>
+            <p><a href="#passport">Preview passport layout</a></p>
+          </article>
+          <div class="features">
+            <div class="card stack"><h3>Reports</h3><p>Analysis and evidence coverage</p></div>
+            <div class="card stack"><h3>Billing</h3><p>Payment and transaction records</p></div>
+            <div class="card stack"><h3>Consent</h3><p>Public permissions and changes</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="brand" data-view hidden>
+      <div class="stack"><span class="label">Infinity Editorial</span><h1>Brand directions</h1><p class="lead">Compare the shapes in one colour, as a masthead and at small sizes.</p></div>
+      <div class="directions">
+        <article class="card">
+          <div class="logo-example"><span class="mark large" aria-hidden="true"></span>TECHAI8</div>
+          <div class="logo-example inverse"><span class="mark" aria-hidden="true"></span></div>
+          <h3>A · Offset loops</h3><p>Compact masthead and passport credit.</p>
+        </article>
+        <article class="card">
+          <div class="logo-example"><span class="mark film large" aria-hidden="true"></span>TECHAI8</div>
+          <div class="logo-example inverse"><span class="mark film" aria-hidden="true"></span></div>
+          <h3>B · Film windows</h3><p>Frame-led credits and evidence columns.</p>
+        </article>
+        <article class="card">
+          <div class="logo-example"><span class="mark line large" aria-hidden="true"></span>TECHAI8</div>
+          <div class="logo-example inverse"><span class="mark line" aria-hidden="true"></span></div>
+          <h3>C · Continuous line</h3><p>Wide wordmark and Studio sign-in.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">TECHAI8 ∞ · Technology. AI. Infinite Possibilities. <span aria-hidden="true">/</span> Phase 0 design prototype</div></footer>
+  <script>
+    const views = Array.from(document.querySelectorAll('[data-view]'));
+    const tabs = document.querySelectorAll('.nav a');
+
+    function showView() {
+      const id = location.hash.slice(1);
+      if (id === 'main') return;
+      const active = views.find(view => view.id === id) || views[0];
+
+      for (const view of views) view.hidden = view !== active;
+      for (const tab of tabs) {
+        if (tab.hash === '#' + active.id) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+      }
+      if (id) {
+        window.scrollTo(0, 0);
+        document.querySelector('main').focus({ preventScroll: true });
+      }
+    }
+
+    const form = document.querySelector('#discovery-form');
+    const query = document.querySelector('#film-query');
+    const scene = document.querySelector('#scene');
+    const films = Array.from(document.querySelectorAll('[data-film]'));
+    const count = document.querySelector('#result-count');
+
+    function filterFilms() {
+      const term = query.value.trim().toLowerCase();
+      let visible = 0;
+      for (const film of films) {
+        const matchesTitle = film.dataset.film.toLowerCase().includes(term);
+        const matchesScene = !scene.value || film.dataset.scenes.split('|').includes(scene.value);
+        film.hidden = !(matchesTitle && matchesScene);
+        if (!film.hidden) visible++;
+      }
+      count.textContent = visible ? visible + ' sample ' + (visible === 1 ? 'film' : 'films') : 'No sample films match. Clear the filters to see all films.';
+    }
+
+    form.addEventListener('input', filterFilms);
+    form.addEventListener('change', filterFilms);
+    form.addEventListener('reset', () => requestAnimationFrame(filterFilms));
+    form.addEventListener('submit', event => event.preventDefault());
+    window.addEventListener('hashchange', showView);
+    showView();
+    filterFilms();
+  </script>
+</body>
+</html>

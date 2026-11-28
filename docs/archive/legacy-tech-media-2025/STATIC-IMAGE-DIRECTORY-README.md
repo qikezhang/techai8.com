@@ -1,3 +1,13 @@
+> ARCHIVED — LEGACY REFERENCE ONLY
+>
+> Archived on: 2026-11-27
+> Original path: `/static/img/posts/ai-image-generation-guide/README.md`
+> Source commit: `e1a9681`
+> Original date: 2025-08-22
+> Current replacement: [WORLDVIEW documentation](../../design/CONTENT-ART-DIRECTION.md)
+
+---
+
 # AI图像生成指南 - 图片资源
 
 本目录包含文章《AI图像生成工具对比指南》的所有图片资源。

@@ -1,3 +1,13 @@
+> ARCHIVED — LEGACY REFERENCE ONLY
+>
+> Archived on: 2026-11-27
+> Original path: `/TECHAI8-INTEGRATION-SUMMARY.md`
+> Source commit: `f4cf032`
+> Original date: 2025-08-28
+> Current replacement: [WORLDVIEW documentation](../../README.md)
+
+---
+
 # TechAI8.com 内容整合完成总结
 
 ## 🎉 项目整合状态
