@@ -1,0 +1,22 @@
+<section class="wrap section page-intro">
+  <p class="eyebrow">Public knowledge</p>
+  <h1>For Agents &amp; Developers</h1>
+  <p class="lede">Read the source, scope and review status behind a work before citing or recommending it.</p>
+</section>
+<div class="wrap">
+  <section class="section feature">
+    <h2>Read and cite</h2>
+    <div><p>The Passport is the human-readable record. Its JSON exposes the same eight dimensions, evidence references, source attribution, coverage and limitations. Use the Creator Story for its attributed context and the original YouTube URL for playback.</p>
+      <ul class="link-list">
+        <li><a class="text-link" href="{{ "/video/northern-lights/" | relURL }}">Sample Passport HTML</a></li>
+        <li><a class="text-link" href="{{ "/video/northern-lights/index.json" | relURL }}">Sample Passport JSON</a></li>
+        <li><a class="text-link" href="{{ (resources.Get "worldview/video-passport.schema.json").RelPermalink }}">Video Passport JSON Schema</a></li>
+        <li><a class="text-link" href="{{ "/stories/northern-lights/" | relURL }}">Sample Creator Story</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section feature">
+    <h2>Search and reuse</h2>
+    <p>This local sample demonstrates schema version {{ .record.schema_version }}. Public discovery depends on publication, indexing and the assistant’s search tools. Scene IDs remain stable across languages. Future REST and MCP will use the same approved contract.</p>
+  </section>
+</div>

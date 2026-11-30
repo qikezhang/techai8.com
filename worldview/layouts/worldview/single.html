@@ -1,0 +1,6 @@
+{{ $data := site.Data.worldview.passports.northern }}
+{{ $body := partial (printf "worldview/%s.html" .Params.view) (dict "page" . "record" $data) }}
+{{ $canonical := "" }}
+{{ if eq .Params.view "passport" }}{{ $canonical = $data.canonical_url }}{{ end }}
+{{ if eq .Params.view "story" }}{{ $canonical = $data.creator_story.canonical_url }}{{ end }}
+{{ partial "worldview/shell.html" (dict "page" . "title" .Title "description" .Description "body" $body "canonical" $canonical) }}

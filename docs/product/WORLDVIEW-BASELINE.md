@@ -1,12 +1,18 @@
 # WORLDVIEW viewer product baseline
 
-2026-11-28 · Current product requirements for discovery, playback and viewer continuity. Implementation status lives in the [roadmap](../ROADMAP.md). Creator and advertising rules live in the [product and business plan](PRODUCT-AND-BUSINESS-PLAN.md).
+2026-12-01 · Current product requirements for discovery, playback and viewer continuity. Implementation status lives in the [roadmap](../ROADMAP.md). Creator and advertising rules live in the [product and business plan](PRODUCT-AND-BUSINESS-PLAN.md).
 
 ## Three core capabilities
 
-1. **Discover slow videos by purpose.** Find work suited to a place, activity, mood or available time. Independently selected Hidden Gems and authorized Creator Stories give viewers context for choosing unfamiliar work.
-2. **Watch across devices.** Begin with free, responsive desktop, mobile and tablet web discovery and official YouTube playback. Put account-based saving and continuity on the viewer roadmap, and test handoff through supported YouTube and device experiences.
-3. **Understand the work.** Video Passport is the structured, shareable and Agent-readable record for a single video. It carries eight dimensions, evidence, timestamps, coverage, confidence and missing states. Creator statements, real experiences, AI outputs and editorial verification keep separately attributed sources. [Passport dimensions and disclosures](PRODUCT-AND-BUSINESS-PLAN.md#8-标准交付与分析维度)
+1. **AI-mediated Video Discovery.** Viewers describe what they want in the assistant they already use. If it can search and read public pages, it can evaluate works using accessible evidence. The free, signed-out AI Discovery Prompt Generator offers an editable prompt to copy and paste. A visit to WORLDVIEW is optional. Discover and Hidden Gems provide supplementary browsing. The initial release uses no third-party AI integration.
+2. **Evidence-backed Video Knowledge.** A Video Passport is the authoritative structured record for one work. Creator Stories explain creative intent from attributed, authorized sources. Passport conclusions document timestamps, scope, provenance, confidence and unassessed areas. AI findings, human audience experience, creator context and independent editorial judgment remain separately attributed. [Passport contract](../engineering/VIDEO-PASSPORT-CONTRACT.md)
+3. **Official Viewing Experience.** An AI result can lead to a Passport and the original YouTube watch link. Viewers can also enter the collection directly. Responsive official links are part of the foundation. Optional embed, saving, continuity and TV handoff follow their own validation track.
+
+## AI Discovery Prompt Generator
+
+One natural-language line or one preference is enough. The seven scene parents, sound, motion, duration, device and other details are optional. Users choose **Find within WORLDVIEW** or **Compare across the open web**, then edit and copy the English prompt, which preserves the viewer’s free-form wording. The output requests Passport and Story evidence, verifiable timestamps, source boundaries, missing states and official links. It permits zero matches and asks for a direct Passport URL when public search or page access fails. Copied text leaves the browser only when the user pastes it elsewhere. External AI discovery depends on platform and session access. No recommendation is guaranteed.
+
+The taxonomy organizes prompt options, analysis, Passports, Agent retrieval and suitability. Scene, sound, pace, duration and device are independent dimensions. Large-screen viewing is a device preference.
 
 ## Scene taxonomy V1
 
@@ -28,7 +34,7 @@ A work can have several scene assignments. An assessed positive child match roll
 
 | Scope | Viewer experience | Responsibility |
 |---|---|---|
-| Web MVP (V1–V2) | Browse, select and share a scene or work on desktop, phone or tablet. Use **Watch on YouTube** and, where eligible and usable, an official click-to-play embed with a visible YouTube fallback. On a phone, open YouTube and follow its eligible TV workflow. Design a Save control for V3 and show it only when a usable save path exists. | YouTube supplies the player, controls, ads, playback availability and its own device features. WORLDVIEW supplies discovery, context, sharing and the outbound link. |
+| Web MVP (V1–V2) | Generate a prompt, browse by scene or open a recommended Passport on desktop, phone or tablet. Use **Watch on YouTube** and, where eligible and usable, an official click-to-play embed with a visible YouTube fallback. On a phone, open YouTube and follow its eligible TV workflow. Design a Save control for V3 and show it only when a usable save path exists. | YouTube supplies the player, controls, ads, playback availability and its own device features. WORLDVIEW supplies discovery, context, sharing and the outbound link. |
 | First-party account continuity (V3) | Save works, arrange private WORLDVIEW lists, sync scene preferences and reopen saved or explicitly selected items on another supported device. “Recently opened” may describe an approved first-party action. | WORLDVIEW owns the records, consent, access, deletion and cross-device conflict policy. Use first-party item IDs and no YouTube history reads. Signed-out use remains available. |
 | Position recovery and TV (Pending Validation, V3/V4) | Assess optional resume from a captured position in an eligible WORLDVIEW session. Test **Open in YouTube** on a phone, Cast or TV-code use in supported YouTube surfaces, compatible AirPlay paths and TV-app fallback. Verify device switch and position recovery by combination. | YouTube documents app-level Cast, companion and code pairing. AirPlay varies by app, OS and receiver. A WORLDVIEW embed, mobile browser, external YouTube session or TV cannot be assumed to expose position or controls to WORLDVIEW. Native iOS, Android, Apple TV and Android TV remain feasibility options. |
 

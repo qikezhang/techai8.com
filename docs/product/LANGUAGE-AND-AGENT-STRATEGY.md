@@ -1,7 +1,7 @@
 # WORLDVIEW 语言与 Agent 检索策略
 
-- 版本：V1.1
-- 日期：2026-11-28
+- 版本：V1.2
+- 日期：2026-12-01
 - 状态：已确认的第一阶段产品决策
 - 适用范围：WORLDVIEW 新产品、Creator Studio、Contributor Portal、Video Passport、公开 API/MCP 和新 SEO 页面
 
@@ -12,6 +12,10 @@
 不建设繁体中文、简体中文、日文、西班牙语、葡萄牙语或其他语言的网站版本。英语是公开网站、创作者工作台、体验贡献者入口、Video Passport、Creator Story、开发者文档和标准 API 内容的唯一规范展示语言。
 
 产品重点不是运营多语言网站，而是服务好全球创作者、Agent 和搜索引擎。
+
+### 英文提示词
+
+UI、帮助、AI Discovery 模板和 Passport 标准交付仅用英文。可编辑提示词保留观众自己填写的原文。场景仍使用语言无关的 canonical ID。Agent 可以接收任意语言的自然提问、检索一套英语知识资料，并负责与终端用户沟通。
 
 ## 2. 明确不做的事项
 
@@ -83,18 +87,18 @@ Agent 可以用任何语言提交自然语言检索需求。例如：
 6. API/MCP 返回的标准内容字段统一为英语。
 7. Agent 自行将结果翻译或介绍给终端用户；WORLDVIEW 不提供按用户语言生成 Passport 的服务。
 
-## 6. REST / MCP 数据约定
+## 6. HTML / JSON / REST / MCP 数据约定
 
 第一阶段不提供 locale 参数或多语言响应版本。
 
-建议响应元数据：
+机器访问沿用 [Passport 契约](../engineering/VIDEO-PASSPORT-CONTRACT.md)。关键语言和来源属性包括：
 
 - content_language: "en"：WORLDVIEW 标准说明语言。
 - original_language：原始视频语言，未知时为 null。
 - original_title：原始 YouTube 标题。
 - canonical_title：如确有需要，英语编辑标题；不得覆盖原始标题。
-- canonical_tags：稳定标签 ID 和英语标签名称。
-- source_url：原始 YouTube URL。提供适用的官方播放链接、场景证据与缺失状态。公开检索仅使用发布白名单，排除私人收藏、观看进度、账户状态与电视设备信息。
+- canonical_scene_ids：稳定场景 ID，英语标签由规范词表提供。
+- source_video_url：原始 YouTube URL。提供适用的官方播放链接、场景证据与缺失状态。公开检索仅使用发布白名单，排除私人收藏、观看进度、账户状态与电视设备信息。
 - updated_at：内容更新时间。
 
 检索接口的 query 接受任意语言。查询语言可在内部自动检测或记录为非敏感检索元数据，但不要要求 Agent 传入 locale 才能得到结果。
@@ -114,7 +118,7 @@ WORLDVIEW 新页面：
 - 不生成新的语言子目录和 hreflang。
 - 页面可公开抓取的范围由 robots/Cloudflare 策略单独审批；搜索抓取、Agent 访问和 AI training 必须分开。
 
-搜索引擎可通过英语页面索引内容；Agent 的跨语言检索通过 API/MCP 和语言无关的标签/语义索引实现。不能把页面 HTTP 200 等同于已被索引或会被推荐。
+搜索引擎可通过英语页面索引内容；外部助手可用其网页搜索跨语言读取公开英语 HTML。未来 API/MCP 复用相同标签和经验证的跨语言索引。不能把页面 HTTP 200 等同于已被索引或会被推荐。
 
 ## 8. 设计要求
 
@@ -131,7 +135,7 @@ WORLDVIEW 新页面：
 
 ## 10. 验收标准
 
-- WORLDVIEW 新页面和产品 UI 只有英语版本。
+- WORLDVIEW 新页面、产品 UI 和 AI Discovery 提示词模板只有英语版本。
 - 没有新建语言切换器或 locale 路由。
 - 现有历史语言 URL 未被意外删除。
 - Channel3 OAuth 两个固定 URL 保持不变。

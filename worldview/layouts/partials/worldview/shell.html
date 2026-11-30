@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .title }}{{ if not .page.IsHome }} · WORLDVIEW{{ end }}</title>
+  <meta name="description" content="{{ .description }}">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="canonical" href="{{ .canonical | default (printf "https://techai8.com%s" .page.RelPermalink) }}">
+  {{ with .page.OutputFormats.Get "json" }}{{ if not $.page.IsHome }}
+  <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="Video Passport JSON">
+  {{ end }}{{ end }}
+  <link rel="preload" href="{{ (resources.Get "worldview/instrument-serif.woff2").RelPermalink }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ (resources.Get "worldview/worldview.css").RelPermalink }}">
+  {{ if eq .page.Params.view "prompt" }}
+  <script src="{{ (resources.Get "worldview/prompt.js").RelPermalink }}" defer></script>
+  {{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="{{ "/" | relURL }}"><span>TECHAI8 <span aria-hidden="true">∞</span></span><strong>WORLDVIEW</strong></a>
+      <nav aria-label="Main navigation">
+        <a href="{{ "/ai-discovery/" | relURL }}"{{ if eq .page.Params.view "prompt" }} aria-current="page"{{ end }}>AI Discovery</a>
+        <a href="{{ "/discover/" | relURL }}"{{ if eq .page.Params.view "discover" }} aria-current="page"{{ end }}>Discover</a>
+        <a href="{{ "/developers/" | relURL }}"{{ if eq .page.Params.view "developers" }} aria-current="page"{{ end }}>For Agents</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ .body }}</main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>TECHAI8 ∞ · WORLDVIEW</span>
+      <a href="{{ "/methodology/" | relURL }}">Trust &amp; Methodology</a>
+      <a href="{{ "/news/" | relURL }}">TECHAI8 news archive</a>
+    </div>
+  </footer>
+</body>
+</html>

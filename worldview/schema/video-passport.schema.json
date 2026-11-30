@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WORLDVIEW Video Passport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "video_id",
+    "canonical_url",
+    "source_video_id",
+    "source_video_url",
+    "title",
+    "original_title",
+    "creator",
+    "content_language",
+    "original_language",
+    "duration_seconds",
+    "canonical_scene_ids",
+    "dimensions",
+    "evidence",
+    "coverage",
+    "provenance",
+    "creator_story",
+    "audience_experience",
+    "editorial_review",
+    "disclosures",
+    "review_status",
+    "limitations",
+    "publication_status",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "video_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^wv_[a-z0-9_]+$"
+    },
+    "canonical_url": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://techai8\\.com/video/[a-z0-9-]+/$"
+    },
+    "source_video_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]{11}$"
+    },
+    "source_video_url": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$"
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "original_title": {
+      "$ref": "#/$defs/text"
+    },
+    "creator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "channel_url"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "channel_url": {
+          "$ref": "#/$defs/public_url"
+        }
+      }
+    },
+    "content_language": {
+      "const": "en"
+    },
+    "original_language": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duration_seconds": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "canonical_scene_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^scene\\.[a-z0-9_]+$"
+      },
+      "uniqueItems": true
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual_identity",
+        "audio_identity",
+        "temporal_experience",
+        "artistic_originality",
+        "emotional_experience",
+        "scene_suitability",
+        "production_quality",
+        "discovery_potential"
+      ],
+      "properties": {
+        "visual_identity": {
+          "$ref": "#/$defs/finding"
+        },
+        "audio_identity": {
+          "$ref": "#/$defs/finding"
+        },
+        "temporal_experience": {
+          "$ref": "#/$defs/finding"
+        },
+        "artistic_originality": {
+          "$ref": "#/$defs/finding"
+        },
+        "emotional_experience": {
+          "$ref": "#/$defs/finding"
+        },
+        "scene_suitability": {
+          "$ref": "#/$defs/finding"
+        },
+        "production_quality": {
+          "$ref": "#/$defs/finding"
+        },
+        "discovery_potential": {
+          "$ref": "#/$defs/finding"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration_seconds",
+        "method",
+        "analyzed_ranges",
+        "not_checked_ranges",
+        "limitations"
+      ],
+      "properties": {
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "enum": [
+            "none",
+            "sampled",
+            "continuous"
+          ]
+        },
+        "analyzed_ranges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "not_checked_ranges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "model_version",
+        "input_mode",
+        "created_at",
+        "source_checked_at"
+      ],
+      "properties": {
+        "provider": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "youtube_url",
+                "video_attachment",
+                "authorized_file"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_checked_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time"
+        }
+      }
+    },
+    "creator_story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "title",
+        "summary",
+        "body",
+        "canonical_url",
+        "provenance",
+        "evidence_refs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "sample",
+            "published",
+            "not_available",
+            "unverified"
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "body": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canonical_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^https://techai8\\.com/stories/[a-z0-9-]+/$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/citation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "audience_experience": {
+      "$ref": "#/$defs/narrative"
+    },
+    "editorial_review": {
+      "$ref": "#/$defs/narrative"
+    },
+    "disclosures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationship",
+        "commission",
+        "research_compensation"
+      ],
+      "properties": {
+        "relationship": {
+          "$ref": "#/$defs/text"
+        },
+        "commission": {
+          "$ref": "#/$defs/text"
+        },
+        "research_compensation": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "review_status": {
+      "enum": [
+        "not_reviewed",
+        "reviewed",
+        "changes_requested"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "publication_status": {
+      "enum": [
+        "local_sample",
+        "published",
+        "withdrawn"
+      ]
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "public_url": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://[^/?#@ ]+[^ ]*$"
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "label",
+        "url"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "ai",
+            "human",
+            "creator",
+            "editorial",
+            "source_metadata",
+            "unverified"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/public_url"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "timecode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_seconds",
+        "end_seconds"
+      ],
+      "properties": {
+        "start_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modality",
+        "timecode"
+      ],
+      "properties": {
+        "modality": {
+          "enum": [
+            "visual",
+            "audio",
+            "transcript"
+          ]
+        },
+        "timecode": {
+          "$ref": "#/$defs/timecode"
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "summary",
+        "evidence_refs",
+        "confidence",
+        "review_status",
+        "limitations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "assessed",
+            "not_assessed",
+            "unverified"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "uniqueItems": true
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "reviewed",
+            "changes_requested"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^ev_[a-z0-9_]+$"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "modality",
+        "timecode",
+        "observation",
+        "source",
+        "review_status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/evidence_id"
+        },
+        "modality": {
+          "enum": [
+            "visual",
+            "audio",
+            "transcript",
+            "metadata",
+            "testimony"
+          ]
+        },
+        "timecode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timecode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/citation"
+        },
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "reviewed",
+            "changes_requested"
+          ]
+        }
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "summary",
+        "provenance",
+        "evidence_refs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "published",
+            "not_available",
+            "unverified"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/citation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

@@ -30,3 +30,8 @@ node_modules/
 
 # Hugo cache
 .hugo_build.lock
+
+# WORLDVIEW local build, QA and private analysis artifacts
+/.worldview-work/
+.env
+.env.*

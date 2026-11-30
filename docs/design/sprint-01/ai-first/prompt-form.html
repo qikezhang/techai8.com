@@ -1,0 +1,89 @@
+<div class="prompt-grid" data-discovery-prompt>
+  <section class="prompt-panel" aria-labelledby="preferences-heading">
+    <h2 id="preferences-heading">Your viewing preferences</h2>
+    <label for="request">What kind of video would you like right now?</label>
+    <textarea id="request" data-field="request" rows="4" maxlength="1200" placeholder="Something calm to have on while I read, with soft rain and no music."></textarea>
+
+    <details class="preferences">
+      <summary>Optional preferences</summary>
+      <div class="fields">
+        <div>
+          <label for="preference-scene">Scene</label>
+          <select id="preference-scene" data-field="scene">
+            <option value="">Any scene</option>
+            <option value="scene.shared_space">Shared Space</option>
+            <option value="scene.study_work">Study &amp; Work</option>
+            <option value="scene.meeting_space">Meeting Space</option>
+            <option value="scene.mindful_practice">Mindful Practice</option>
+            <option value="scene.bedroom_sleep">Bedroom &amp; Sleep</option>
+            <option value="scene.short_rest">Short Rest</option>
+            <option value="scene.nature_immersion">Nature &amp; Place Immersion</option>
+          </select>
+        </div>
+        <div>
+          <label for="preference-sound">Sound preference</label>
+          <select id="preference-sound" data-field="sound">
+            <option value="">Any sound</option>
+            <option value="music">Music</option>
+            <option value="no-music">No music</option>
+            <option value="nature">Nature sounds</option>
+            <option value="speech-free">Speech-free</option>
+          </select>
+        </div>
+        <div>
+          <label for="preference-motion">Visual movement</label>
+          <select id="preference-motion" data-field="motion">
+            <option value="">Any movement</option>
+            <option value="slow">Slow</option>
+            <option value="static">Static</option>
+            <option value="minimal">Minimal movement</option>
+          </select>
+        </div>
+        <div>
+          <label for="preference-duration">Duration</label>
+          <input id="preference-duration" data-field="duration" maxlength="80" placeholder="e.g. 45–90 minutes">
+        </div>
+        <div>
+          <label for="preference-device">Viewing device</label>
+          <select id="preference-device" data-field="device">
+            <option value="">Any device</option>
+            <option value="phone">Phone</option>
+            <option value="tablet">Tablet</option>
+            <option value="computer">Computer</option>
+            <option value="large-screen">TV / Large screen</option>
+          </select>
+        </div>
+        <div>
+          <label for="preference-other">Other preferences</label>
+          <input id="preference-other" data-field="other" maxlength="280" placeholder="e.g. no flashing lights">
+        </div>
+      </div>
+    </details>
+
+    <fieldset>
+      <legend>Search scope</legend>
+      <label class="choice"><input type="radio" name="scope" value="worldview" checked> Find within WORLDVIEW</label>
+      <label class="choice"><input type="radio" name="scope" value="web"> Compare across the open web</label>
+    </fieldset>
+    <div class="actions">
+      <button type="button" class="button primary" data-generate>Create Prompt</button>
+      <button type="button" class="button secondary" data-clear>Start Again</button>
+    </div>
+    <p class="feedback" role="status" data-input-status></p>
+    <noscript><p>Enable JavaScript to create a prompt in this browser.</p></noscript>
+  </section>
+
+  <section class="prompt-panel preview-panel" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">Prompt Preview</h2>
+    <label for="prompt-output">Edit your prompt</label>
+    <textarea id="prompt-output" data-output rows="11" placeholder="Your editable prompt will appear here."></textarea>
+    <div class="actions"><button type="button" class="button primary" data-copy disabled>Copy Prompt</button></div>
+    <p class="feedback" role="status" data-copy-status></p>
+    <aside class="search-note" aria-labelledby="search-heading">
+      <h3 id="search-heading">Search availability</h3>
+      <p>Paste the prompt into a session with web search if available. Search, site access and link support vary across assistants. Your AI may find no matches.</p>
+      <p>WORLDVIEW’s public collection is awaiting publication. This preview lets you try the prompt workflow locally.</p>
+    </aside>
+    <p class="hint">Free to use. Your preferences stay on this page until you copy them.</p>
+  </section>
+</div>

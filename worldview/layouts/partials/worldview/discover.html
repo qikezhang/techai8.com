@@ -1,0 +1,19 @@
+<section class="wrap section page-intro">
+  <p class="eyebrow">Discover</p>
+  <h1>Explore the Collection</h1>
+  <p class="lede">Open a Passport to see the source and where each work’s assessment stands.</p>
+</section>
+<section class="wrap section feature">
+  {{ partial "worldview/cover.html" (dict "caption" "Source thumbnail · Local review") }}
+  <div>
+    <h2>Northern Lights</h2>
+    <p>{{ .record.creator.name }} · First-party sample</p>
+    <p class="muted">Scene suitability is awaiting assessment.</p>
+    <p><a class="text-link" href="{{ "/video/northern-lights/" | relURL }}">Read the Video Passport</a></p>
+    <p><a class="text-link" href="{{ "/ai-discovery/" | relURL }}">Create My AI Discovery Prompt</a></p>
+  </div>
+</section>
+<section class="wrap section feature" id="hidden-gems">
+  <h2>Hidden Gems</h2>
+  <p>Independent editorial selections will appear here after review. The preview currently has no selections.</p>
+</section>

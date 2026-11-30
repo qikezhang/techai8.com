@@ -4,16 +4,17 @@
 
 | 页面 | 路径建议 | 结构与验收重点 |
 |---|---|---|
-| TECHAI8 首页 | / | 首屏展示免费慢视频、按用途发现和官方观看入口。Passport、Hidden Gems、Creator Studio 与 Agent 各有清晰路径 |
+| TECHAI8 首页 | / | 首屏主行动为 **Create My AI Discovery Prompt**，样板 Passport 和辅助 Discover 为次入口；继续呈现 Story、Agent、创作者和信任披露 |
+| AI Discovery | /ai-discovery/ | 自然语言、可选场景与媒体偏好、双范围、英文模板、编辑、复制反馈和清空 |
 | WORLDVIEW Discover | /discover/ | 七个目的父场景与子类，搜索、鲜度、视觉/声音/时长筛选，作品卡、选择理由和官方播放入口 |
 | Hidden Gems | /hidden-gems/ | Fresh Finds、Hidden Gems、Discovered；入选理由、曝光状态和编辑披露 |
-| Video Passport | /video/{slug}/ | 作品、官方播放、八维分析、证据时间线、故事、体验、来源、授权、相关发现和可复制的 ChatGPT Search 提问卡片 |
+| Video Passport | /video/{slug}/ | 作品、官方播放、八维分析、证据时间线、故事、体验、来源、授权、相关发现和同源 JSON 和 AI Discovery 入口 |
 | Creator Stories | /stories/ | 作品封面、创作起点、制作、用户体验、编辑总结和 Passport |
 | Creator Profile | /creators/{slug}/ | 授权的创作者资料、作品、故事和频道链接 |
 | Creator VIP | /for-creators/ | 样板 Passport、每日两个免费 AI-only 分析、AI-only 与 VIP 差异、拟匹配体验者简介、种子优惠券、付款启动真人体验和故事、US$3.99/US$10 和推荐优惠 |
 | Creator Studio | /creator/ 或独立主机 | Dashboard、18+ 账户资格、频道控制权验证、公开视频资格检查、每日免费额度、AI-only 分析和收录、公开授权、额度耗尽、VIP 升级、拟匹配体验者、优惠券核销、付款后生产时间线、采访、故事审核、最终交付、推荐奖励 |
 | Contributor Portal | 独立入口 | 18+ 贡献者资格、任务、说明、报酬、同意书、体验表单、授权和提交状态 |
-| Agent / Developer | /developers/ | REST、未来 MCP、数据字段、来源、授权、更新频率、跨语言 query / 英语结果和可复用视频理解价值 |
+| Agent / Developer | /developers/ | 公开 HTML 和 JSON、未来 REST/MCP、数据字段、来源、授权、更新频率、跨语言 query / 英语结果和可复用视频理解价值 |
 | Trust / Methodology | /about/ 等 | 编辑独立、AI、付费委托、研究披露、隐私和版权 |
 
 ## 核心视口
@@ -39,11 +40,11 @@
 
 ## 观众页面设计差异
 
-**待设计，Pending Owner Approval。** 下列状态独立于已验收的原型样例。
+**AI-first 补充待负责人签收。** 播放和设备扩展为后续设计。
 
 | 入口 | 补充状态 |
 |---|---|
-| 首页 / Discover | 按使用目的组织父子类，展示精选和独立媒体属性。为空时给出相关场景与清空动作。 |
+| 首页 / Discover | 首页导向生成器，辅助 Discover 按使用目的组织父子类和媒体属性。为空时给出相关场景与清空动作。 |
 | Passport | 原生播放器点击启动、可读的来源和时间码、Watch on YouTube 回退、加载与失败。播放器边界外放收藏和分享。 |
 | 手机到电视 | YouTube 官方打开路径、条件性引导、无可用设备/应用回退及向原页返回。 |
 | WORLDVIEW 私人收藏与播放列表（V3） | 保存、移除、重新排序、同步待定/失败、跨设备打开和登录提示。 |

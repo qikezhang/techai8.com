@@ -1,14 +1,14 @@
 # TECHAI8 / WORLDVIEW 视觉设计冲刺任务书
 
 - 任务编号：DESIGN-SPRINT-01
-- 版本：V1.4
-- 日期：2026-11-28
+- 版本：V1.5
+- 日期：2026-12-01
 - 执行分支：codex/techai8-worldview-phase0（或负责人批准的设计分支）
 - 工作区：/Volumes/xbb-home/github/techai8.com
 - 任务性质：设计与交互原型，不是生产前端开发
 - 验收人：项目负责人
 
-> DESIGN-SPRINT-01 已交付高保真评审稿，待负责人签收。本任务书保留交付范围，并为当前观众设计差异提供验收入口。目标是交付一套可以审阅、比较、修改并签收的完整设计系统和高保真原型。未获得负责人签收前，不得将设计直接整合进正式 Hugo 页面或 Creator Studio 业务代码。
+> DESIGN-SPRINT-01 已交付高保真评审稿，待负责人签收。本任务书保留交付范围，并为当前观众设计差异提供验收入口。目标是交付一套可以审阅、比较、修改并签收的完整设计系统和高保真原型。允许隔离 Hugo 环境实现 AI-first 本地切片。负责人签收前保持样板为本地评审状态。
 
 > 语言范围以 [WORLDVIEW 语言与 Agent 检索策略](../product/LANGUAGE-AND-AGENT-STRATEGY.md) 为准：产品 UI 和标准内容英语单语；Agent 查询可跨语言，API/MCP 返回英语。
 >
@@ -16,7 +16,7 @@
 
 ## 1. 本次任务目标
 
-先设计观众如何选择适合当下场景的慢视频并顺利观看，再给创作者、Agent 与搜索各自的明确入口。Creator Studio 应清楚呈现提交、分析、订单和交付。Agent 和搜索能找到有来源的结构化内容与官方播放链接。
+先设计观众如何为常用 AI 表达偏好，再从证据页进入官方观看，再给创作者、Agent 与搜索各自的明确入口。Creator Studio 应清楚呈现提交、分析、订单和交付。Agent 和搜索能找到有来源的结构化内容与官方播放链接。
 
 最终交付必须包括品牌视觉、设计系统、页面信息架构、高保真页面、可交互原型、桌面和移动截图、组件规范及设计验收报告。所有新产品 UI 和标准内容统一英语，不做多语言版本。
 
@@ -187,7 +187,7 @@ WORLDVIEW 第一阶段只专注小众、新发、低曝光、高品质氛围艺�
 
 ### 7.1 TECHAI8 / WORLDVIEW 首页
 
-首屏说明适合哪些使用目的、可以免费发现和观看，以及如何开始。支持 [首页专项规范](HOMEPAGE-MESSAGING-AND-CREATOR-CONVERSION.md) 的主次行动。保留 AI + Human + Agent 的方法说明和 Creator Studio 入口。已截取的旧首屏作为设计证据保留。
+首屏以 **Create My AI Discovery Prompt** 指向免费生成器，样板 Passport 和辅助 Discover 提供备选。支持 [首页专项规范](HOMEPAGE-MESSAGING-AND-CREATOR-CONVERSION.md) 的主次行动。保留 AI + Human + Agent 的方法说明和 Creator Studio 入口。已截取的旧首屏作为设计证据保留。
 
 ### 7.2 Discover
 
@@ -316,11 +316,9 @@ CTA：Get 2 Free AI Analyses Daily / View Sample Passport。
 
 设计 About、WORLDVIEW Methodology、Editorial Independence、AI Usage Disclosure、Paid Research Disclosure、Creator Commission Disclosure、Privacy、Terms、Copyright & Takedown 和 Contact 的信息结构。
 
-### 7.12 ChatGPT Discovery Prompt
+### 7.12 AI Discovery Prompt Generator
 
-Video Passport 和创作者交付页必须设计可复制的 Ask ChatGPT about this video 卡片。提示词使用中立、证据导向的表述，要求 ChatGPT Search 查找公开的 Passport 和 Creator Story，评估视频与用户场景是否匹配，并区分 AI 分析、真实用户体验和创作者提供的事实。
-
-显示 Search enabled 使用说明。若 ChatGPT Search 找不到页面，允许用户粘贴 Passport URL 作为直接阅读回退，但不得把直接阅读说成搜索发现成功。不得暗示 ChatGPT 必定推荐或背书。完整英文提示词见 HOMEPAGE-MESSAGING-AND-CREATOR-CONVERSION.md。
+在 `/ai-discovery/` 和独立评审稿 `?page=prompt` 展示同一生成组件。自然语言和场景可独立完成，声音、画面运动、时长、设备和其他偏好选填。设计 **Find within WORLDVIEW**、**Compare across the open web**、英文模板、空输入、可编辑预览、复制成功、手动复制回退和清空。显示搜索限制、零结果、来源区分和直接链接回退。保留原 ChatGPT 卡片的历史验收证据。
 
 ## 8. 设计系统和组件
 
@@ -487,6 +485,7 @@ Agent 检索语言与网站语言分开：
 - 阅读公开页面和已授权素材。
 - 在 docs/design/ 下创建设计文档、原型和截图。
 - 使用明确标注的示意素材。
+- 在 Hugo 隔离环境实现本地切片与受保护路径回归。
 - 调整设计原型，不影响生产。
 
 本任务禁止：
@@ -509,7 +508,7 @@ Agent 检索语言与网站语言分开：
 3. 创作者是否能理解每日两个免费 AI-only 分析/收录、VIP 拟匹配体验者、优惠券和付款启动真人体验/故事的顺序？
 4. 体验贡献者的公开资料是否仅限本人明确授权的字段？
 5. 推荐奖励是否以新创作者完成首笔真实付费订单为条件，而非点赞、评论或好评？
-6. ChatGPT 提问模板是否中立、可复制，并明确不保证搜索发现或推荐？
+6. 双范围通用提示词是否中立、可编辑、可复制，并明确搜索限制？
 7. 首页是否突出真实作品和独立发现价值？
 8. Video Passport 是否足以成为创作者愿意分享的专业交付？
 9. Creator VIP 是否清楚说明收费换来的内容，而不承诺虚假流量？
@@ -520,16 +519,16 @@ Agent 检索语言与网站语言分开：
 14. 是否没有未经授权的素材、虚假评价和错误认证？
 15. 是否有足够的截图、原型和文档供前端工程直接实施？
 
-**完成本任务后暂停，不要直接进入全站正式代码开发。等待负责人签收视觉方向和高保真原型，再将批准的设计交给 R1 实施。**
+**交付隔离 AI-first 垂直切片与独立补充评审。公开样板、最终视觉方向和发布仍需负责人签收。**
 
 
 ## 观众体验补充任务
 
-**状态：待设计，完成后 Pending Owner Approval。** 保留 [原高保真原型与 72 张截图](DESIGN-REVIEW-REPORT.md)。制作单独的页面差异、状态图和交互证据，按 [页面规格](PAGE-BY-PAGE-DESIGN-SPEC.md#观众页面设计差异) 验收。
+**AI Discovery 本地补充已进入评审；官方播放器、设备和收藏扩展继续待制作。** 保留 [原高保真原型与 72 张截图](DESIGN-REVIEW-REPORT.md)。制作单独的页面差异、状态图和交互证据，按 [页面规格](PAGE-BY-PAGE-DESIGN-SPEC.md#观众页面设计差异) 验收。
 
 | 验收面 | 需提交并验证的设计 |
 |---|---|
-| 场景入口和卡片 | 首页主行动、七个父场景、子筛选、声音/时长等独立筛选及场景理由。在 360/390、768/1024、1440px 核验可扫读，选择、清空和空状态可键盘访问。 |
+| 场景入口和卡片 | 辅助 Discover、七个父场景、子筛选、声音/时长等独立筛选及场景理由。在 360/390、768/1024、1440px 核验可扫读，选择、清空和空状态可键盘访问。 |
 | 播放入口和退路 | Discover → Passport → 官方点击播放。覆盖等待、禁嵌、不可用、官方链接和窄屏样式。保留原生广告、控件、链接和品牌区域，注明广告由 YouTube 决定。 |
 | 手机与电视 | 设计手机打开 YouTube、后续在 YouTube 或设备端选择支持方式的引导。覆盖未安装、未配对、不支持、断线和回到站内。把 Cast、AirPlay、电视应用和继续播放作为条件路径，只有实测可用的组合才能承诺。 |
 | 收藏、同步与继续播放 | 建立未登录、已保存、列表、偏好、同步冲突、离线和删除状态。区分找回已打开作品、可验证位置恢复和无位置时从头打开。V3/V4 状态按计划标记。 |

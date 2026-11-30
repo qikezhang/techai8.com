@@ -1,8 +1,19 @@
 # WORLDVIEW 研发与运营看板
 
-2026-11-28 · Phase 0 已完成。文档基线已补齐并待交接评审。DESIGN-SPRINT-01 有高保真和本地验收证据。场景化发现、官方播放与跨设备设计要补充并取得负责人签收。R1 正式开发尚未开始。安全工程准备可并行，生产发布另行批准。[项目状态](../PROJECT-STATUS.md) · [语言策略](product/LANGUAGE-AND-AGENT-STRATEGY.md)
+2026-12-01 · Phase 0 和 DESIGN-SPRINT-01 是保留基线。P0–P5 是 AI-first 当前开发顺序。R1–R6 表保留工程细目，发布审批与 V1–V4 设备验证不阻塞本地 AI Discovery MVP。[项目状态](../PROJECT-STATUS.md)
 
-## D1 视觉设计冲刺（R1 前置门槛）
+## P0–P5 当前主线
+
+| 阶段 | 交付与依赖 | 本轮范围 |
+|---|---|---|
+| P0 AI Discovery 基础 | AI-first 产品定义，双搜索范围可编辑提示词，Passport/Story 契约，从复制到自己的 AI | Hugo 隔离垂直切片与本地原型 |
+| P1 视频知识生产 | 在已确认的输入和现有预算内运行，保存实际长视频八维、覆盖、模型、失败记录，Codex QA 后输出 Passport JSON | 先验证能力接口、媒体资格与授权，内部草稿通过 QA 前不发布 |
+| P2 公开知识层 | Hugo Passport/Story、场景和媒体属性、JSON、canonical、Sitemap、适用的结构化数据和访问性 | 本地禁索引验证，公开样板与部署待审批 |
+| P3 外部 AI 推荐 | 授权人工对照，跨语言请求，分别验证搜索、直接 URL、引用与推荐 | 按实际运行记录。有限访问或缺公开样本为 Not Tested |
+| P4 创作者产品化 | 频道验证、UTC 每日两次免费 AI-only、逐视频 VIP、真人体验/故事、交付 | 后续，沿用 R2–R5 和生产门槛 |
+| P5 REST / MCP | 公开内容与契约稳定后复用批准 JSON 和检索索引 | 后续，沿用 R6 |
+
+## D1 视觉设计冲刺与公开放行
 
 | ID / 目标 | 依赖 | 交付物 | 验收条件 | 风险 | 状态 |
 | --- | --- | --- | --- | --- | --- |
@@ -18,7 +29,7 @@
 
 ## Viewer Experience V1–V4
 
-以 [观众产品基线](product/WORLDVIEW-BASELINE.md) 为产品验收范围。V1–V2 构成 Web MVP。V3–V4 是后续阶段。Creator Studio、分析、Passport 出版与 Agent 按 R2–R6 各自推进。
+以 [观众产品基线](product/WORLDVIEW-BASELINE.md) 为产品验收范围。V1–V2 构成后续观看与辅助浏览范围，AI-first 本地 MVP 先交付提示词和官方链接。V3–V4 是后续阶段。Creator Studio、分析、Passport 出版与 Agent 按 R2–R6 各自推进。
 
 | 目标 | 前置依赖 | 交付物 | 技术验证 | 验收条件 | 未决风险 | 状态 |
 |---|---|---|---|---|---|---|
@@ -27,17 +38,17 @@
 | V3 私人库与同步 | V2、Viewer 鉴权及隐私规则审批，与 R2.1 评估复用 | 收藏、私有播放列表、场景偏好、跨设备找回，可用时继续播放设计 | 两设备写入、重连、冲突与删除。单独验证位置事件、同意、保留和恢复 | 同一用户可安全跨端找回，未登录仍可浏览。仅展示验证过的位置恢复 | 私密数据、冲突、平台限制和精度 | 后续规划，Pending Validation |
 | V4 电视和设备切换 | V2 官方退路、V3 同步学习、设备测试授权 | 手机转官方 YouTube、电视使用引导、设备矩阵、原生客户端可行性意见 | 真机测试 Cast、TV code、AirPlay、TV app、设备切换与位置保留，加不支持/断线回退 | 记录验证过的组合、回退和误差。根据证据决定是否投资原生或直接投送 | app/账号/网络差异、外部历史不可访问、维护成本 | 后续研究，Pending Validation / Pending Owner Approval |
 
-## R1 品牌和前台（设计签收后启动）
+## R1 品牌与前台工程细目
 
 | ID / 目标 | 依赖 | 交付物 | 验收条件 | 风险 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| R1.1 基线与隔离 | Phase 0 验收 | Hugo/子模块固定，构建检查，Test/Preview 配置、密钥 ignore、URL 回归 | 英语产品构建与历史 URL 回归，[Channel3 两个受保护产物](engineering/CHANNEL3-OAUTH-PROTECTION.md)验证通过，已有 200 URL，预览禁索引且 GA/广告关闭 | Pages 分支策略、旧脚本和 URL | 待启动，远程预览待权限 |
-| R1.2 品牌与共享组件 | D1 设计签收、O1 | 黑白标志、token、导航和披露组件，桌面/移动高保真 | 负责人选定方向。认知测试和键盘路径通过，英语字体授权、可读性和原始标题 fallback | 素材授权、相似性、导航换行 | 待启动 |
-| R1.3 TECHAI8 首页 | R1.1–2 | 英语 Hugo 首页、作品入口、按 V1 组织的七个场景父类、方法/创作者/Agent 入口 | 360–1920px 可用，5 秒理解母品牌与产品，首屏无自动播放器 | 品牌层级混淆、主图加载 | 待启动 |
-| R1.4 Discover 和 Hidden Gems | R1.2、O1 | 可使用的发现列表、场景筛选、编辑理由和毕业状态 | 筛选/无结果/重置生效。付费、发现理由和状态能清楚区分 | 初期样本少，缺失字段 | 待启动 |
-| R1.5 Passport、Stories、Creator Profile | R1.2、O1 | Hugo 模板、一份获授权样板的预览、跨页链接 | 八维及缺失态、证据时间点、来源、个资和披露清楚，保留旧 URL | 素材授权、英语内容质量 | 待启动 |
-| R1.6 Creator VIP 页面和 Trust 内容 | R1.2、R1.5、O1 | 销售页、样例入口、方法/独立性/AI/研究/委托披露及平台条款草案 | US$3.99/US$10 及完整交付清楚，CTA 如实表示可用阶段 | 未上线直接引导或承诺排名 | 待启动 |
-| R1.7 预览回归与签收 | R1.1–6 | 预览、响应矩阵、截图、风险记录与恢复步骤 | 英语页面、既有历史语言 URL、旧文章、SEO、键盘、移动和性能验证。发布验收与回滚须记录两个 [Channel3 直连 HTTP 200](engineering/CHANNEL3-OAUTH-PROTECTION.md) | 回滚目标与 Cloudflare 权限 | 待启动 |
+| R1.1 基线与隔离 | Phase 0 验收 | Hugo/子模块固定，构建检查，Test/Preview 配置、密钥 ignore、URL 回归 | 英语产品构建与历史 URL 回归，[Channel3 两个受保护产物](engineering/CHANNEL3-OAUTH-PROTECTION.md)验证通过，已有 200 URL，预览禁索引且 GA/广告关闭 | Pages 分支策略、旧脚本和 URL | 本地隔离与回归已验证，远程预览待审批 |
+| R1.2 品牌与共享组件 | D1 设计签收、O1 | 黑白标志、token、导航和披露组件，桌面/移动高保真 | 负责人选定方向。认知测试和键盘路径通过，英语字体授权、可读性和原始标题 fallback | 素材授权、相似性、导航换行 | 本地 Infinity Editorial 切片已实现，最终标志待签收 |
+| R1.3 TECHAI8 首页 | R1.1–2 | 英语 Hugo 首页、AI Discovery 主行动、Passport 与方法/创作者/Agent 入口 | 360–1920px 可用，5 秒理解母品牌与产品，首屏无自动播放器 | 品牌层级混淆、主图加载 | 本地英语 AI-first 首页和生成器已实现 |
+| R1.4 Discover 和 Hidden Gems | R1.2、O1 | 可使用的发现列表、场景筛选、编辑理由和毕业状态 | 筛选/无结果/重置生效。付费、发现理由和状态能清楚区分 | 初期样本少，缺失字段 | 本地辅助入口及空状态已实现，正式筛选和收录待开发 |
+| R1.5 Passport、Stories、Creator Profile | R1.2、O1 | Hugo 模板、一份获授权样板的预览、跨页链接 | 八维及缺失态、证据时间点、来源、个资和披露清楚，保留旧 URL | 素材授权、英语内容质量 | 本地元数据 Passport/Story 和 JSON 已验证，正式样板待核验 |
+| R1.6 Creator VIP 页面和 Trust 内容 | R1.2、R1.5、O1 | 销售页、样例入口、方法/独立性/AI/研究/委托披露及平台条款草案 | US$3.99/US$10 及完整交付清楚，CTA 如实表示可用阶段 | 未上线直接引导或承诺排名 | 本地 Methodology 已实现，正式 VIP 待开发 |
+| R1.7 预览回归与签收 | R1.1–6 | 预览、响应矩阵、截图、风险记录与恢复步骤 | 英语页面、既有历史语言 URL、旧文章、SEO、键盘、移动和性能验证。发布验收与回滚须记录两个 [Channel3 直连 HTTP 200](engineering/CHANNEL3-OAUTH-PROTECTION.md) | 回滚目标与 Cloudflare 权限 | 本地执行通过，远程验收待审批 |
 
 ## R2 账户和商业交易
 
@@ -97,4 +108,4 @@
 | O2 样板研究与成本 | O1、R2.4、R3.4、R4.1、预算批准 | 两个 Test Mode 订单、试点研究结果、成本和授权 | $3.99/$10 记录正确。一部一份合格研究，公开时标注第一方 | 平台费用、资料限制 | 待启动，预算待批准 |
 | O3 外部验证 | R5.1–3、O2、对外联络/预算/支付批准 | 两个公开样板、候选名单、联系反馈、外单和复购指标 | 目标 100 名、50 次个性化联系、3–5 笔试点。至少一笔真实外单实证 | 名单质量、经济性 | 待启动 |
 
-R1 放行条件见 [设计验收报告](design/DESIGN-REVIEW-REPORT.md) 和 [观众补充任务](design/VISUAL-DESIGN-EXECUTION-BRIEF.md#观众体验补充任务)。正式业务完成定义见 [研发方案](engineering/DEVELOPMENT-AND-DEPLOYMENT-PLAN.md) 第 15 节。
+公开放行条件见 [设计验收报告](design/DESIGN-REVIEW-REPORT.md) 和 [观众补充任务](design/VISUAL-DESIGN-EXECUTION-BRIEF.md#观众体验补充任务)。正式业务完成定义见 [研发方案](engineering/DEVELOPMENT-AND-DEPLOYMENT-PLAN.md) 第 15 节。

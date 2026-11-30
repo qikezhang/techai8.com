@@ -1,14 +1,15 @@
 # TECHAI8 Infinity 8 / WORLDVIEW 文档
 
-WORLDVIEW 面向观众提供免费慢视频场景发现、YouTube 官方观看路径和证据化 Video Passport。Creator Studio 管理创作者的频道验证、提交、AI-only 分析和逐视频 VIP 服务。Hidden Gems 保持编辑独立。
+WORLDVIEW 面向观众提供免费的 AI-first 慢视频发现与理解服务，提供复制提示词、证据化 Passport、Creator Stories 和 YouTube 官方观看入口。Creator Studio 管理创作者的频道验证、提交、AI-only 分析和逐视频 VIP 服务。Hidden Gems 保持编辑独立。
 
-从 [规范与权威顺序](PROJECT-SPECIFICATIONS.md)、[当前状态](../PROJECT-STATUS.md)、[开发纪律](../AGENTS.md) 和 [路线图](ROADMAP.md) 开始。Phase 0 已结束，高保真有原型与证据。观众设计差异和负责人签收完成后进入 R1。
+从 [规范与权威顺序](PROJECT-SPECIFICATIONS.md)、[当前状态](../PROJECT-STATUS.md)、[开发纪律](../AGENTS.md) 和 [路线图](ROADMAP.md) 开始。Phase 0 已结束，高保真有原型与证据。AI Discovery 先完成隔离的本地垂直切片。设计签收和公开发布另行处理。
 
 ## 当前规范
 
 - [观众产品、场景词表和跨设备范围](product/WORLDVIEW-BASELINE.md)
 - [产品关系、AI 准入、商业模式和编辑规则](product/PRODUCT-AND-BUSINESS-PLAN.md)
 - [英语单语与跨语言 Agent 检索](product/LANGUAGE-AND-AGENT-STRATEGY.md)
+- [Passport JSON 契约](engineering/VIDEO-PASSPORT-CONTRACT.md) · [Antigravity 内部操作与证据](engineering/ANTIGRAVITY-VIDEO-PILOT.md) · [外部 AI 人工验证](engineering/EXTERNAL-AI-DISCOVERY-TEST.md)
 - [工程计划](engineering/DEVELOPMENT-AND-DEPLOYMENT-PLAN.md) · [构建及发布](../DEPLOYMENT.md) · [应做验证](engineering/VERIFICATION.md)
 - [Channel3 独立 OAuth 资产保护](engineering/CHANNEL3-OAUTH-PROTECTION.md)
 - [运营冷启动](operations/COLD-START-OPERATIONS-PLAN.md) · [试点执行摘要](operations/PILOT-READINESS.md)

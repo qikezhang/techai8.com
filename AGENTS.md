@@ -4,7 +4,7 @@
 
 Work only in `qikezhang/techai8.com` at `/Volumes/xbb-home/github/techai8.com`. The former Documents/GitHub path is a symlink to this workspace. Stop writes if the external volume is unmounted. Keep work on a dedicated feature branch. Before editing, check the real path, Git status (including untracked files), branch, remotes, recent commits and submodule status. Preserve existing work. Avoid destructive cleanup, hard resets, force pushes and overwrites.
 
-TECHAI8 Infinity 8 is the parent brand. WORLDVIEW is the free viewer product for finding slow videos by use case, watching through official YouTube playback and understanding works through evidence-backed Video Passports. Creator Studio handles creator verification, submissions and services. Video Story VIP commissions are per video. Hidden Gems is editorially independent.
+TECHAI8 Infinity 8 is the parent brand. WORLDVIEW is the free AI-first slow-video discovery and understanding product. Viewers use their own AI, optionally with a copied Discovery Prompt. Passport and Creator Stories publish authorized evidence; viewing uses official YouTube. Creator Studio handles creator verification, submissions and services. Video Story VIP commissions are per video. Hidden Gems is editorially independent.
 
 ## Read before implementation
 
@@ -12,16 +12,17 @@ Start with the [authority map](docs/PROJECT-SPECIFICATIONS.md), [current status]
 
 ## Current gate and sequence
 
-Phase 0 is complete. The 2026-11-28 baseline is ready for review. DESIGN-SPRINT-01 has a high-fidelity prototype and local acceptance evidence. Owner sign-off and the scene discovery, playback and device handoff design supplement remain pending. R1 public frontend implementation has yet to start.
+Phase 0 and DESIGN-SPRINT-01 are preserved baseline evidence. The AI-first local vertical slice may proceed independently of design release sign-off and device handoff. See [current status](PROJECT-STATUS.md) and [roadmap](docs/ROADMAP.md).
 
-1. Consolidate the documentation baseline and define scene discovery and playback.
-2. Complete the viewer design supplement and obtain owner sign-off on it and DESIGN-SPRINT-01.
-3. Implement R1 engineering and frontend foundations, then R2 accounts and commerce, R3 AI analysis, R4 experience research and stories, R5 Passport publishing, and R6 Agent retrieval. Follow the separate V1–V4 viewer milestones and their dependencies in the [roadmap](docs/ROADMAP.md).
-4. Local build isolation, secret ignores, legacy URL regression and preview isolation can proceed in parallel within the production boundary. Verify each phase against its acceptance criteria, diagnose and resolve recoverable failures, and report actual evidence, gaps and rollback steps.
+1. P0 ships the local Discovery Prompt, primary homepage CTA and shared Passport/Story contract.
+2. P1 validates a first-party long-video analysis in an isolated internal Antigravity workflow. A verified input route, rights, quota and output QA gate any real run or public claims. Keep production customer analysis separate.
+3. P2 prepares the public knowledge layer. Owner approval gates publication of any actual sample and deployment.
+4. P3 measures real external AI discovery in authorized human sessions. Separate search discovery, direct URL reading, prior model knowledge and blocked access.
+5. P4 adds Creator Studio eligibility and per-video services. P5 evolves the same public data contract into REST/MCP. Viewer V1–V4 remains the separate browsing and playback track.
 
 ## Product and release boundaries
 
-- WORLDVIEW Phase 1 UI, Passport and standard API/MCP output are English. Agent queries can be in any language and use canonical IDs and tested cross-language retrieval. Preserve authorized original source text and language metadata. Preserve existing zh-Hant/ja URLs until an owner-approved URL-by-URL SEO review. New WORLDVIEW localization, locale routes and hreflang are outside Phase 1.
+- WORLDVIEW Phase 1 UI, Passport and standard API/MCP output are English. The Discovery Prompt uses one English template and preserves the viewer’s own text. Agent queries can be in any language and use canonical IDs and tested cross-language retrieval. Preserve authorized original source text and language metadata. Preserve existing zh-Hant/ja URLs until an owner-approved URL-by-URL SEO review. New WORLDVIEW localization, locale routes and hreflang are outside Phase 1.
 - Keep viewers free and use official YouTube playback. Follow the product eligibility and quota rules and engineering gates before model work. Keep creator commissions, paid research, first-party pilots and independent editorial selection separately disclosed. Never condition contributor pay on sentiment or YouTube engagement.
 - Require explicit approval for production deploys, Cloudflare/DNS changes, production OAuth/Stripe/Supabase changes, real payments, paid API calls and paid research. Record unresolved owner decisions as **Pending Owner Approval** and untested technical proposals as **Pending Validation**. Keep secrets out of source, output and screenshots.
 - Preserve historical articles, media, shortcodes, themes and URLs. Scope all tooling to this repository and protect independent applications.

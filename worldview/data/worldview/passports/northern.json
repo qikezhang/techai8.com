@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "video_id": "wv_northern_lights",
+  "canonical_url": "https://techai8.com/video/northern-lights/",
+  "source_video_id": "8Ldj86ZIUT0",
+  "source_video_url": "https://www.youtube.com/watch?v=8Ldj86ZIUT0",
+  "title": "Let the World Slow Down 🌌 | 4K Northern Lights & Ocean Ambience (3.5 Hours)",
+  "original_title": "Let the World Slow Down 🌌 | 4K Northern Lights & Ocean Ambience (3.5 Hours)",
+  "creator": {
+    "name": "A Living Reverie of Nature",
+    "channel_url": "https://www.youtube.com/@ALivingReverieofNature"
+  },
+  "content_language": "en",
+  "original_language": null,
+  "duration_seconds": null,
+  "canonical_scene_ids": [],
+  "dimensions": {
+    "visual_identity": {
+      "status": "not_assessed",
+      "summary": "No video frames were analyzed.",
+      "evidence_refs": [],
+      "confidence": null,
+      "review_status": "not_reviewed",
+      "limitations": [
+        "The cover is source metadata; its scene and timecode are unverified."
+      ]
+    },
+    "audio_identity": {
+      "status": "not_assessed",
+      "summary": "No audio was analyzed.",
+      "evidence_refs": [],
+      "confidence": null,
+      "review_status": "not_reviewed",
+      "limitations": [
+        "Speech, music, ambience, transitions and loudness are unknown."
+      ]
+    },
+    "temporal_experience": {
+      "status": "not_assessed",
+      "summary": "No temporal analysis was performed.",
+      "evidence_refs": [],
+      "confidence": null,
+      "review_status": "not_reviewed",
+      "limitations": [
+        "Pace, loops, interruptions and transitions are unknown."
+      ]
+    },
+    "artistic_originality": {
+      "status": "not_assessed",
+      "summary": "Artistic originality has not been assessed.",
+      "evidence_refs": [],
+      "confidence": null,
+      "review_status": "not_reviewed",
+      "limitations": [
+        "No creative-process or comparison evidence is available."
+      ]
+    },
+    "emotional_experience": {
+      "status": "not_assessed",
+      "summary": "Emotional experience has not been assessed.",
+      "evidence_refs": [],
+      "confidence": null,
+      "review_status": "not_reviewed",
+      "limitations": [
+        "There is no viewer research for this sample."
+      ]
+    },
+    "scene_suitability": {
+      "status": "not_assessed",
+      "summary": "Scene suitability has not been assessed.",
+      "evidence_refs": [],
+      "confidence": null,
+      "review_status": "not_reviewed",
+      "limitations": [
+        "No evidence-based scene recommendation is assigned."
+      ]
+    },
+    "production_quality": {
+      "status": "not_assessed",
+      "summary": "Production quality has not been assessed.",
+      "evidence_refs": [],
+      "confidence": null,
+      "review_status": "not_reviewed",
+      "limitations": [
+        "Source resolution and audiovisual quality have not been independently measured."
+      ]
+    },
+    "discovery_potential": {
+      "status": "not_assessed",
+      "summary": "Discovery potential has not been assessed.",
+      "evidence_refs": [],
+      "confidence": null,
+      "review_status": "not_reviewed",
+      "limitations": [
+        "No editorial recommendation or external discovery test exists for this work."
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "ev_public_metadata",
+      "modality": "metadata",
+      "timecode": null,
+      "observation": "The YouTube oEmbed response supplied the source title, channel name and thumbnail. “3.5 Hours” is title text.",
+      "source": {
+        "role": "source_metadata",
+        "label": "YouTube public oEmbed metadata",
+        "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D8Ldj86ZIUT0&format=json"
+      },
+      "review_status": "reviewed"
+    }
+  ],
+  "coverage": {
+    "duration_seconds": null,
+    "method": "none",
+    "analyzed_ranges": [],
+    "not_checked_ranges": [],
+    "limitations": [
+      "The entire work is unassessed. Exact duration and timecoded intervals are unavailable."
+    ]
+  },
+  "provenance": {
+    "provider": null,
+    "model": null,
+    "model_version": null,
+    "input_mode": null,
+    "created_at": null,
+    "source_checked_at": "2026-12-01T02:39:47+08:00"
+  },
+  "creator_story": {
+    "status": "sample",
+    "title": "Northern Lights, as introduced by its creator",
+    "summary": "The channel presents the work as a long viewing session centred on northern lights and ocean ambience.",
+    "body": "The public title asks the viewer to slow down, then names northern lights, the ocean and an approximate running time. That framing comes from the creator’s title. The creator’s production process and intent beyond the title await an authorized interview.",
+    "canonical_url": "https://techai8.com/stories/northern-lights/",
+    "provenance": {
+      "role": "editorial",
+      "label": "WORLDVIEW sample editorial note based on the public title",
+      "url": "https://www.youtube.com/watch?v=8Ldj86ZIUT0"
+    },
+    "evidence_refs": [
+      "ev_public_metadata"
+    ]
+  },
+  "audience_experience": {
+    "status": "not_available",
+    "summary": "No audience research is included.",
+    "provenance": null,
+    "evidence_refs": []
+  },
+  "editorial_review": {
+    "status": "not_available",
+    "summary": "Independent editorial review is pending.",
+    "provenance": null,
+    "evidence_refs": []
+  },
+  "disclosures": {
+    "relationship": "A Living Reverie of Nature is a first-party TECHAI8 pilot channel.",
+    "commission": "No paid creator commission is recorded for this sample.",
+    "research_compensation": "No compensated research or participant quotes are included."
+  },
+  "review_status": "not_reviewed",
+  "limitations": [
+    "Metadata-only local review sample. Official playback and exact duration still need confirmation."
+  ],
+  "publication_status": "local_sample",
+  "updated_at": "2026-12-01T02:39:47+08:00"
+}

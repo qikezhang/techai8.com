@@ -2,8 +2,8 @@
 
 # 研发与部署实施方案（R&D and Deployment Plan）
 
-- **版本：** V1.3
-- **日期：** 2026-11-28
+- **版本：** V1.4
+- **日期：** 2026-12-01
 - **主域名：** https://techai8.com
 - **主仓库：** https://github.com/qikezhang/techai8.com
 - **品牌：** TECHAI8 ∞ — Technology. AI. Infinite Possibilities.
@@ -12,7 +12,7 @@
 - **商业产品：** Video Story VIP
 - **核心交付：** Video Passport
 
-> 本文是当前工程实施基线。Phase 0 仓库与部署审计已完成；DESIGN-SPRINT-01 已交付本地高保真。先补充观众体验设计并取得负责人签收，再启动 R1 正式前台。观众里程碑 V1–V4 与 R1–R6 的依赖以 [路线图](../ROADMAP.md) 为准。所有生产操作必须经负责人批准。
+> 本文是当前工程实施基线。Phase 0 仓库与部署审计已完成；DESIGN-SPRINT-01 已交付本地高保真。先推进 P0–P5，允许隔离的本地 AI-first 切片。公开页面需签收。观众 V1–V4 与工程细目的依赖以 [路线图](../ROADMAP.md) 为准。所有生产操作必须经负责人批准。
 
 ------------------------------------------------------------------------
 
@@ -20,7 +20,7 @@
 
 ### 1.1 项目目标
 
-建设免费观众产品 WORLDVIEW：按使用目的发现慢视频，通过 YouTube 官方路径观看，再以 Video Passport 理解作品。Creator Studio 独立承担频道验证、AI-only 提交及 VIP 交易和交付。
+建设免费 AI-first 观众产品 WORLDVIEW，用户用自己的 AI 发现慢视频，可先生成复制提示词。从证据化 Passport 和 Creator Story 理解作品，再用 YouTube 官方路径观看。Discover 是辅助浏览。Creator Studio 独立承担频道验证、AI-only 提交及 VIP 交易和交付。
 
 创作者能够：
 
@@ -52,7 +52,7 @@
 **必须建设：**
 
 - TECHAI8 品牌首页。
-- WORLDVIEW 场景发现与桌面、手机、平板官方播放入口。收藏、播放列表和场景偏好同步按 V3 推进。
+- WORLDVIEW 静态 AI Discovery 生成器、辅助场景浏览与桌面、手机、平板官方播放入口。收藏、播放列表和场景偏好同步按 V3 推进。
 - 创作者注册和 Creator Studio。
 - 视频提交、支付、订单和交付。
 - 服务余额/充值及交易账本。
@@ -63,7 +63,7 @@
 - Creator Profile。
 - Hidden Gems。
 - 基础 SEO、结构化数据、Sitemap。
-- 公开只读 REST API。
+- 公开 HTML / JSON 数据。只读 REST/MCP 在 P5 复用已稳定契约。
 - 后台管理和审计日志。
 
 **第一阶段不建设：**
@@ -77,7 +77,7 @@
 - 多品类产品发现业务。
 - 自研视频基础模型。
 
-先把氛围视频单一品类的完整商业闭环跑通。
+先独立验证氛围视频的 AI 发现与知识生产，再按 P4 推进完整商业闭环。
 
 ### 1.3 商业与编辑合同
 
@@ -243,7 +243,7 @@ Phase 0 已完成仓库、Hugo、Cloudflare Pages、DNS/HTTPS、SEO、robots、C
 
 **WORLDVIEW — Discover What Others Miss.**
 
-首页优先使观众理解免费慢视频、场景选择和官方观看动作。
+首页以 **Create My AI Discovery Prompt** 为主行动，支持免费签出生成、编辑和复制。Discover 提供辅助浏览，观看通过官方 YouTube。
 
 导航：
 
@@ -254,7 +254,7 @@ Phase 0 已完成仓库、Hugo、Cloudflare Pages、DNS/HTTPS、SEO、robots、C
 - For Creators
 - For Agents
 
-首页和 Discover 使用 [观众场景分类](../product/WORLDVIEW-BASELINE.md#scene-taxonomy-v1)。页面内容顺序与 CTA 由 [首页与转化设计](../design/HOMEPAGE-MESSAGING-AND-CREATOR-CONVERSION.md) 维护。场景词表与媒体特征分开建模。
+提示词、知识数据和辅助 Discover 使用 [观众场景分类](../product/WORLDVIEW-BASELINE.md#scene-taxonomy-v1)。页面内容顺序与 CTA 由 [首页与转化设计](../design/HOMEPAGE-MESSAGING-AND-CREATOR-CONVERSION.md) 维护。场景词表与媒体特征分开建模。
 
 ### 4.2 Video Passport 页面
 
@@ -1009,37 +1009,15 @@ VIP 付款后才启动真人观众体验研究、贡献者采访、创作者采�
 
 ### 7.5 Video Intelligence JSON
 
-示例：
+[Video Passport 契约](VIDEO-PASSPORT-CONTRACT.md)扩展原有 `video_id`、八维 `dimensions`、`evidence`、`coverage` 和 `provenance`；静态 HTML、JSON 和后续 REST/MCP 都使用同一批准快照。默认分离内部运行记录、未经授权的故事/研究和公开字段，使用 Schema 与语义校验。
 
-``` json
-{
-  "video_id": "wv_example",
-  "dimensions": {
-    "visual_identity": {},
-    "audio_identity": {},
-    "temporal_experience": {},
-    "artistic_originality": {},
-    "emotional_experience": {},
-    "scene_suitability": {},
-    "production_quality": {},
-    "discovery_potential": {}
-  },
-  "evidence": [],
-  "coverage": {
-    "duration_seconds": 0,
-    "analyzed_ranges": [],
-    "not_checked_ranges": []
-  },
-  "provenance": {
-    "provider": "gemini",
-    "model": "",
-    "model_version": "",
-    "created_at": ""
-  }
-}
-```
+### 7.6 Antigravity 内部作业
 
-------------------------------------------------------------------------
+[Antigravity 样板操作与证据](ANTIGRAVITY-VIDEO-PILOT.md)负责输入能力分级、探针、失败分类、长视频输入准入、时间范围和二次 QA。仅在非交互视频传输、权限隔离和真实运行都有证据后接适配器。先保留可复用的内部采集方式。个人订阅/凭据不接公众服务，不改其他项目进程，不增设支付或配额。
+
+### 7.7 GEO 与本地切片
+
+Hugo / Blowfish 增加独立 `worldview` 环境。提示词通过静态模板在浏览器本地生成，公开网页在静态 HTML 中呈现可读内容并提供同源 JSON。审批前本地禁索引。发布时检查 robots、canonical、Sitemap、实际播放资格与适用的结构化数据。按[产品分发规则](../product/PRODUCT-AND-BUSINESS-PLAN.md#12-内容分发策略)禁止虚假提及、批量查询页面/搜索、隐藏 AI 排名指令以及付费排名。
 
 ## 8. 用户体验研究和创作者故事生产
 

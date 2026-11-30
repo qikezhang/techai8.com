@@ -58,4 +58,11 @@ Phase 0 浏览器检查覆盖 360、390、768、1024、1440、1920px。正式高
 
 - **产品方向已定义，设计待补。** 首页以免费场景发现为首要任务。使用目的与音画、景别、时长和设备分开呈现。Passport 上的观看动作及其官方替代路径可一眼找到。
 - **播放可用性 Pending Validation。** 设计保留 YouTube 原生区域和广告。保存、继续打开、位置恢复及电视衔接是不同状态，使用经实测的条件路径。绝不将原型动作当作功能实测。
-- **Pending Owner Approval。** 审阅原高保真、品牌方向和 [新增设计验收](VISUAL-DESIGN-EXECUTION-BRIEF.md#观众体验补充任务) 后签收。此前保留现有原型和截图，不开始 R1 正式前台。
+- **Pending Owner Approval。** 审阅原高保真、品牌方向和 [新增设计验收](VISUAL-DESIGN-EXECUTION-BRIEF.md#观众体验补充任务) 后签收。此条记录 2026-11-28 交接门槛。2026-12-01 的本地 AI-first 工作按后续决定实施。
+
+## AI-first 补充设计 · 2026-12-01
+
+- 首页主行动 **Create My AI Discovery Prompt**，辅助主张 **Discover What Others Miss.**。Discover 和 Hidden Gems 为辅助浏览。
+- 沿用 Infinity Editorial，使用待批准的原 A/B/C 之外不新增标志方向。首屏采用排版和经标注的原有本地评审素材；原版证据独立保留。
+- 生成器共用静态双范围模板，显示真实搜索限制。Passport 与 Story 样板明确首方、未评估与未获授权内容。
+- 本地切片先验证。签收与公开样板仍为 **Pending Owner Approval**，见 [补充验收](DESIGN-REVIEW-REPORT.md#ai-first-补充验收)。

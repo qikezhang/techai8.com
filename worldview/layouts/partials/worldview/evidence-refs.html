@@ -1,0 +1,3 @@
+{{ with . }}
+<p>Evidence: {{ range $index, $id := . }}{{ if $index }}, {{ end }}<a class="text-link" href="#{{ $id }}">{{ humanize (strings.TrimPrefix "ev_" $id) }}</a>{{ end }}</p>
+{{ end }}

@@ -76,10 +76,19 @@ NODE_PATH='/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_module
 3. 批准频道简介挑战码作为 V1 默认验证方式、90 天有效期及异常人工复核规则；批准免费 AI-only 的每日成本上限、单视频抽样预算和熔断阈值；确认 seed coupon 的折扣、名额、期限和种子名单。
 4. 批准生产预检预算、取消退款、推荐归因/撤销/防作弊及对外条款。委托、研究补偿和编辑状态需分别保留。
 5. 以桌面、手机首屏和完整工作流评审信息是否易懂。后续补真实观看者、系统读屏、浏览器缩放、发布后检索和性能数据。
-6. 签收设计后进入 R1。研发状态见[路线图](../ROADMAP.md)。
+6. 签收设计后方可放行公开页面。本地 AI-first 切片的研发状态见[路线图](../ROADMAP.md)。
 
 ## 观众体验追加验收
 
 本轮再次运行默认验证和 axe-core 4.10.3。首次追加扫描发现 Creator VIP 的交付清单存在嵌套 `ul` 错误。移除重复外层后，17 个手机页面通过所选 WCAG 检查，包含频道验证与未验证提交拦截。交互、192 个布局检查、6 个文本放大检查均通过。本地浏览器无 JavaScript 或 HTTP 错误。72 张评审截图逐张保留，未运行截图生成。前表是原 Sprint 验收快照。
 
 已测的 Discover 仍使用样例标签，原型只通过外部链接打开 YouTube。本轮未验证正式场景分类、官方 iframe、YouTube 播放事件、账户同步、继续播放或电视投送。需要独立的 [观众设计补充](VISUAL-DESIGN-EXECUTION-BRIEF.md#观众体验补充任务) 和 [工程实测](../engineering/VERIFICATION.md#观众里程碑验收)。原高保真、品牌与补充设计均为 **Pending Owner Approval**。
+
+## AI-first 补充验收
+
+2026-12-01 · **本地切片已实现，Pending Owner Approval。** 2026-11-28 的 72 张 WebP、A/B/C、Creator Studio 各状态、Passport、Story 和原脚本完整保留。
+
+- [独立 AI Discovery 原型](sprint-01/ai-first/index.html?page=prompt)从原 Sprint 01 的本地静态服务打开。Hugo `/ai-discovery/` 与原型共用表单、CSS 和提示词逻辑。
+- 首页主行动 **Create My AI Discovery Prompt**。样板 Passport 可从首屏进入。正文按使用说明、证据、分析方法、故事/体验、Agent、Discover/Hidden Gems、创作者和披露顺序阅读。
+- 延续 Infinity Editorial 的 Instrument Serif、绿黑色和编辑排版。本地保留使用原有 Northern Lights 评审缩略图的构建和截图，素材的公开授权等候负责人。
+- 新生成器补充截图见 [桌面](sprint-01/ai-first/screenshots/prompt-1440.webp) 和 [手机](sprint-01/ai-first/screenshots/prompt-390.webp)。七个 Hugo 页面与独立原型均通过 360–1920px、200% 文字和自动化无障碍检查。交互覆盖搜索范围、英文模板及原样保留的自由输入、编辑、复制和失败回退。[本地复现与证据](../engineering/VERIFICATION.md)

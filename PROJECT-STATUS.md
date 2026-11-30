@@ -1,21 +1,19 @@
 # TECHAI8 / WORLDVIEW 项目状态
 
-更新于 2026-11-28（Asia/Shanghai）。仓库 `qikezhang/techai8.com`，规范工作区 `/Volumes/xbb-home/github/techai8.com`。交接分支 `codex/techai8-worldview-phase0`，本轮起点 `3732473`。`3732473` 是 Phase 0 源码基线，当前交接提交以该分支 Git 历史为准。
+2026-12-01（Asia/Shanghai） · `qikezhang/techai8.com` · `/Volumes/xbb-home/github/techai8.com` · `codex/techai8-worldview-phase0`。本轮起点 `74df5e3`，继续使用 [Draft PR #1](https://github.com/qikezhang/techai8.com/pull/1)。
 
-| 里程碑 | 当前结果 |
+| 阶段 | 结果 |
 |---|---|
-| Phase 0 | 仓库、部署、历史 URL、Channel3、工程基础与结构原型审计完成。 [验收快照](docs/upgrade/PHASE-0-ACCEPTANCE-REPORT.md) |
-| 文档基线 | 权威入口、归档、观众产品定义与商业规则已收敛。交接与负责人评审见本分支。 [规范](docs/PROJECT-SPECIFICATIONS.md) · [盘点及实测](docs/upgrade/DOCUMENTATION-BASELINE-REVIEW.md) |
-| DESIGN-SPRINT-01 | 高保真原型、72 张截图及本地验证已有证据。品牌和设计为 **Pending Owner Approval**。 [设计报告](docs/design/DESIGN-REVIEW-REPORT.md) |
-| 观众设计补充 | 场景组织、播放器回退、手机到电视、收藏和继续播放设计待制作与验收。电视能力和位置恢复为 **Pending Validation**。 [补充任务](docs/design/VISUAL-DESIGN-EXECUTION-BRIEF.md#观众体验补充任务) |
-| R1–R6 / Viewer V1–V4 | R1 正式前台尚未启动。先完成观众设计差异与负责人签收，再按依赖推进。安全的工程准备可并行。 [路线图](docs/ROADMAP.md) |
-| 发布 | 现有站为 Hugo Extended 0.148.2 / Blowfish v2.89.1，公开证据指向 Cloudflare Pages。账号级生产、预览触发和回滚资格仍需核验。 [部署说明](DEPLOYMENT.md) |
+| Phase 0 / DESIGN-SPRINT-01 | 原始高保真、A/B/C、工作台、内容样板和 72 张截图保留。视觉方向签收待负责人。 [设计与补充验收](docs/design/DESIGN-REVIEW-REPORT.md) |
+| P0 AI Discovery | AI-first 产品规范、双范围 Prompt Generator、首页和独立原型补充完成。 [本地验证](docs/engineering/VERIFICATION.md) |
+| P1 视频知识生产 | Mac Antigravity CLI 1.5.20 已完成 ACP 握手。长视频输入、授权源、实际模型回合和八维报告为 **Pending Validation**。 [实际证据与操作单](docs/engineering/ANTIGRAVITY-VIDEO-PILOT.md) |
+| P2 公开知识层 | 本地 Hugo HTML、Passport JSON/Schema、样例 Story、Discover 和 Agent 入口。样板只有可核实元数据，八维保留未评估。公开样板仍待批准。 [数据契约](docs/engineering/VIDEO-PASSPORT-CONTRACT.md) |
+| P3 AI 推荐实测 | 5 场景 × 2 组 × 4 平台人工方案就绪。缺已批准可访问样板与授权人工会话，本轮全部 Not Tested。 [方案与记录](docs/engineering/EXTERNAL-AI-DISCOVERY-TEST.md) |
+| P4/P5 / Viewer V1–V4 | 创作者生产服务、REST/MCP、官方 iframe 矩阵、收藏、设备同步和电视衔接按路线图推进。 [路线图](docs/ROADMAP.md) |
+| 发布 | 本轮仅本地 `worldview` Hugo 环境。生产变更按独立审批。 [部署](DEPLOYMENT.md) · [Channel3 保护](docs/engineering/CHANNEL3-OAUTH-PROTECTION.md) |
 
-## 待负责人批准
+## Pending Owner Approval
 
-1. 已有高保真、品牌方向、授权样板和观众设计补充包。完整签收后启动 R1。
-2. 正式 AI 客户服务的 Preview 商用条款、年龄与地区适用、内容权利、Paid Services 项目和模型预算。未清除门槛前关闭正式客户处理。
-3. 研究与试点支出、VIP 生产定价、退款/余额、优惠券、推荐、推广期限，以及任何频道合作、收入分成或商业播放授权。
-4. Cloudflare Pages 控制台证据、预览隔离与生产发布单独批准。保留历史文章、语言 URL 和 [Channel3](docs/engineering/CHANNEL3-OAUTH-PROTECTION.md) 两个固定页面。
-
-产品、商业和托管细则见 [规范索引](docs/README.md)。
+1. 签收 AI-first 设计补充、品牌方向和原高保真。
+2. 确认第一方长视频的公开视频资格、素材许可、可调用的隔离内部执行条件，以及批准公开样板用于小样本人工验证。
+3. 另行批准 Cloudflare 放行、公开材料与抓取策略，以及正式商业模型条款、年龄、地区、权利、项目级付费服务、预算、研究、定价和退款。

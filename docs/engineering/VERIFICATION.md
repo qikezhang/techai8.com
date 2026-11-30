@@ -8,6 +8,36 @@
 
 文档验收覆盖第一方 Markdown 链接、相对路径、锚点、原型路由、截图和脚本。以仓库路径和构建产物作为本地目标，动态原型用浏览器验证。外部权威来源检查最终 HTTP 响应及内容。历史源正文按 Git 对象逐字节校验，归档链接以历史语境解释。保留真实失败和预计路径，与现行文档链接分别记录。[本轮证据](../upgrade/DOCUMENTATION-BASELINE-REVIEW.md)
 
+## AI-first 本地垂直切片
+
+从仓库根目录执行 `./scripts/preview-worldview.sh`。使用独立构建产物，打开 [首页](http://127.0.0.1:8788/)、[生成器](http://127.0.0.1:8788/ai-discovery/)、[Passport](http://127.0.0.1:8788/video/northern-lights/)、[JSON](http://127.0.0.1:8788/video/northern-lights/index.json)、[Story](http://127.0.0.1:8788/stories/northern-lights/)、[Discover](http://127.0.0.1:8788/discover/) 或 [For Agents](http://127.0.0.1:8788/developers/)。同时启动原型 HTTP 服务时，打开 [独立提示词评审稿](http://127.0.0.1:8787/ai-first/?page=prompt)。
+
+测试依赖只装在忽略的工作目录。第二终端运行测试。Mac 使用已有 Chrome，以及 Codex 随附的 Playwright。可通过 `TECHAI8_CHROME`、`TECHAI8_AXE` 指定本机位置。
+
+```sh
+npm install --prefix .worldview-work/qa --no-save --no-package-lock --ignore-scripts --no-audit --no-fund \
+  axe-core@4.10.3 ajv@8.17.1 ajv-formats@3.0.1
+NODE_PATH="$PWD/.worldview-work/qa/node_modules:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules" \
+  node scripts/verify-worldview.cjs
+NODE_PATH="$PWD/.worldview-work/qa/node_modules" \
+  node scripts/check-worldview-passport.cjs
+python3 scripts/probe-antigravity-acp.py /Users/xbbhome/.gemini/bin/agy
+```
+
+JSON 检查器可加构建产物的 `video/northern-lights/index.json` 路径以检查源数据逐字段一致。浏览器脚本会读取同源 JSON 与 HTML 实测。可设置 `TECHAI8_SCREENSHOTS` 至新目录，生成独立 WebP；原 72 张始终保留。
+
+### 本轮实测结果
+
+| 项目 | 2026-12-01 实际证据 |
+|---|---|
+| A · 文档 | 产品、设计、工程和路线图按 AI-first、辅助 Discover、单版英语 UI 与提示词模板、独立编辑和内部分析边界对齐；297 处相对链接/锚点通过。 |
+| B · 生成器 | 本地 Hugo 和独立原型均通过空输入、仅文本、仅场景、多条件、英语模板及原样保留的非英语自由输入、双范围、可编辑输出、真实浏览器剪贴板成功、模拟拒绝和键盘清空。无登录，交互期间零网络请求、无浏览器持久化。 |
+| C · Passport | JSON Schema 2020-12、人工构造的已评估分支以及 11 条拒绝分支通过。构建 JSON 与源文件一致；浏览器核对 H1、八维、证据来源、披露、canonical、MIME 和 Story 往返。真实样板为元数据优先，八项未评估。 |
+| D · Antigravity | Mac CLI 1.5.20 的隔离 ACP v1 握手实测通过。没有材料通过实际长视频入参预检；模型回合、覆盖和二次视听 QA 尚待验证。 [取证与运行流程](ANTIGRAVITY-VIDEO-PILOT.md) |
+| E · Hugo 与前端 | Hugo Extended 0.148.2 / Blowfish v2.89.1。默认产物与初始 145 个文件逐字节相同。隔离切片 EN 46 / zh-Hant 33 / JA 35 页。15 个历史及 sitemap 路径 200、6 个预期 404；Channel3 两份源码与构建产物逐字节一致，两个生产 URL 直连 GET 200。新页 48 个响应组合、16 个 axe A/AA 扫描、8 个 200% 文本检查。原 Sprint 01 另通过 192 个布局、17 个 axe 移动页面与 6 个文字放大检查。 |
+| F · 人工平台 | 生产 Discover/Passport/Story GET 404。4 平台 × 5 场景 × 2 组，共 40 个 Not Tested。 [人工方案与记录](EXTERNAL-AI-DISCOVERY-TEST.md) |
+| G · 发行范围 | WORLDVIEW 布局和内容仅由 `--environment worldview` 挂载，loopback 基址、禁索引、关闭旧站 GA 和 AdSense。自指发布 canonical 和英文 sitemap 结构本地已验证；公开索引与 VideoObject 播放资格待发布审批及源资料核实。Hugo 既有 `lang` 弃用提示保留。 |
+
 ## 观众里程碑验收
 
 下列为开发验收，当前状态见 [Viewer V1–V4](../ROADMAP.md#viewer-experience-v1v4)。

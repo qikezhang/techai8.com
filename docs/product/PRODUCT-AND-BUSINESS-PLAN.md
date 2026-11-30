@@ -1,7 +1,7 @@
 # TECHAI8 Infinity 8 / WORLDVIEW 产品与商业方案
 
-- 版本：V1.3
-- 日期：2026-11-28
+- 版本：V1.4
+- 日期：2026-12-01
 - 状态：当前产品基线
 - 母品牌：TECHAI8 ∞ — Technology. AI. Infinite Possibilities.
 - 第一阶段产品：WORLDVIEW — Independent Video Discovery & Intelligence
@@ -10,7 +10,9 @@
 
 ## 1. 产品定义
 
-TECHAI8 是母品牌。WORLDVIEW 是免费的慢视频发现、观看和内容理解平台。观众按活动、环境和情绪找到合适的作品，通过 YouTube 官方路径观看，并借助 Video Passport 理解作品。场景化发现、跨设备播放、AI 内容理解是三个核心能力。场景分类、Web MVP、用户资料同步和设备衔接范围见 [WORLDVIEW 观众产品基线](WORLDVIEW-BASELINE.md)。
+TECHAI8 是母品牌。WORLDVIEW 是面向慢视频的免费 AI-first 发现与理解平台。观众在习惯使用的 AI 助手里表达当下需求，通过证据化 Video Passport 和 Creator Stories 了解作品，最终走 YouTube 官方观看。Discover 和 Hidden Gems 提供辅助浏览。三个核心能力是 AI-mediated Video Discovery、Evidence-backed Video Knowledge、Official Viewing Experience。[观众产品基线](WORLDVIEW-BASELINE.md)
+
+内部链路是授权视频 → Antigravity 分析 → 证据与质量审核 → Video Passport → Creator Story → 公开 HTML、JSON 和搜索索引。外部链路是复制可选提示词 → 用户自己的 AI 检索 → 证据匹配 → Passport 和原始 YouTube 链接。正式 REST/MCP 延后，内部 Antigravity 认证与公开服务隔离。
 
 ## 2. 我们要解决的问题
 
@@ -39,21 +41,26 @@ WORLDVIEW 的产品假设是：除了播放量和平台已有推荐，还存在�
 
 ## 4. 服务对象与价值
 
-### 4.1 观众
+- 观众免费在习惯使用的 AI 内发现作品，可直接提问，无须先来 TECHAI8 或注册。
+- TECHAI8 生产、审核和解释视频知识，经授权公开 Passport、Story 和结构化资料，维护清楚的来源边界。
+- 创作者经 Creator Studio 验证频道、管理提交与交付，可逐视频委托 Video Story VIP。发布资格、免费额度与编辑独立性沿用第 7–11 节。
 
-免费按目的发现慢视频，在桌面、手机和平板通过 YouTube 官方播放观看，通过 Passport、Hidden Gems 和创作者故事帮助选择并分享作品。收藏、播放列表和设备衔接按 [观众路线](../ROADMAP.md#viewer-experience-v1v4) 推进。
+可选的提示词流程：
 
-### 4.2 创作者
+1. 用户打开常用 AI。
+2. 用户整理自己的场景与偏好。
+3. 用户在 TECHAI8 生成、编辑并复制提示词。
+4. 用户粘贴到自己的 AI。
+5. 在搜索和网页访问可用时，AI 检索公开 Passport 和 Creator Stories。
+6. AI 根据证据判断匹配，也可以给出零结果。
+7. AI 返回理由、Passport 和 YouTube 原视频链接，并指明未评估项。
+8. 用户通过 YouTube 官方路径观看。
 
-Creator Studio 负责验证、提交、AI-only 分析、授权和交付。创作者可逐视频委托 Video Story VIP，取得真人研究、创作者故事与增强版 Passport。具体准入和服务范围见下文。
-
-### 4.3 Agent 与搜索引擎
-
-Agent 读取经授权的英语作品描述、场景、证据、覆盖、来源和官方播放链接。详情见 [语言与 Agent 检索策略](LANGUAGE-AND-AGENT-STRATEGY.md)。
+AI Discovery Prompt Generator 是免费静态工具。输入可仅有一句话，场景、声音、运动、时长、设备等任选。支持 WORLDVIEW 内搜索和开放网络比较。生成器使用一套英文模板，用户输入原样保留，结果可编辑。不登录、不存储输入、不自动发送、不调用后台模型。ChatGPT、Gemini、Grok、Muze 及其他 AI 共用模板，实际网页检索和返回链接因会话而异。
 
 ## 5. 语言策略
 
-产品 UI 和标准内容仅英语。保留获准的原始资料和语言元数据。Agent 可跨语言查询并取得规范英语结果。历史语言 URL 单独保护。规则见 [语言与 Agent 检索策略](LANGUAGE-AND-AGENT-STRATEGY.md)。
+产品 UI 和标准内容仅英语。保留获准的原始资料和语言元数据。Agent 可跨语言查询并取得规范英语结果。生成器和复制型提示词均使用英文单版。历史语言 URL 单独保护。规则见 [语言与 Agent 检索策略](LANGUAGE-AND-AGENT-STRATEGY.md)。
 
 ## 6. 产品品牌与信息架构
 
@@ -67,7 +74,9 @@ Agent 读取经授权的英语作品描述、场景、证据、覆盖、来源�
 | Creator Stories | 创作者与作品背后的故事 |
 | Creator Studio | 创作者注册、提交、订单和交付工作台 |
 | Contributor Portal | 真实用户体验研究任务和授权入口 |
-| Agent / Developer | REST API、后续 MCP 和数据说明 |
+| AI Discovery | 浏览器内生成并复制通用搜索提示词 |
+| Discover | 辅助浏览入口 |
+| Agent / Developer | 公开 HTML、JSON 数据说明及后续 REST/MCP |
 
 ## 7. 免费 AI 收录与创作者服务流程
 
@@ -181,9 +190,9 @@ V1 采用双通道：
 
 Creator Studio 展示付款、贡献者匹配、体验任务、创作者采访、编辑撰写、事实复核、最终审核、发布和交付状态。创作者可以补充背景并纠正事实，但不能购买正面结论或 Hidden Gems 排名。完成后通过邮件和 Studio 通知创作者，提供完整 AI 报告、故事文章、增强版 Passport 和分享入口。
 
-### 7.5 ChatGPT 可发现性验证
+### 7.5 外部 AI 可发现性验证
 
-最终 Passport 提供一条可复制的 ChatGPT Search 提问模板，邀请创作者用中立问题检验公开页面能否被检索、理解和引用。该模板不要求 ChatGPT 给出正面评价；搜索能否发现页面取决于索引和检索情况，不作保证。未找到时可粘贴 Passport URL 作为直接阅读回退，但不能把它说成搜索发现成功。
+公共 Passport 可链接通用 AI Discovery，并用中立的人工样本验证搜索、引用和理由。用户提供直接 Passport URL 的结果单独记录。外部平台推荐不作保证。
 
 每个环节保留来源、状态、授权、版本和审计记录。付款完成不等于作品自动入选 Hidden Gems。
 
@@ -297,13 +306,11 @@ Video Story VIP 是独立的逐视频委托收入。购买分析、体验或故�
 
 ## 12. 内容分发策略
 
-1. WORLDVIEW 公开页面和 Video Passport。
-2. 英语结构化数据、Sitemap、自指 canonical 和合适的 VideoObject/Article 标记；WORLDVIEW 新页面不生成 hreflang。
-3. 公开只读 REST API。
-4. REST 稳定后提供 MCP 只读工具。
-5. Agent 和搜索引擎实际检索测试，区分搜索抓取、用户请求、Agent 查询和 AI 训练。
+- **A. User-initiated AI Discovery。** 用户按真实需求复制和粘贴提示词或自然提问。记录搜索路径和零结果，不自动发起批量查询。复制提示词是产品交互，没有平台官方 GEO 背书。
+- **B. Organic AI Search Discoverability。** 通过公开证据、可抓取英语 HTML、语义结构、自指 canonical、Sitemap 和合适的 VideoObject/Article 等提升技术可访问性。公开访问、索引、检索和推荐是四个分别取证的状态。训练授权与搜索、Agent 读取分别处理，crawler 放行按平台审核。
+- **C. Machine-readable Knowledge Access。** 公开 JSON 和搜索索引服务同一经批准的 Passport 快照，之后才推出同契约只读 REST 和 MCP。
 
-不把“页面可访问”直接等同于“已被索引”或“Agent 会推荐”。AI training 默认保持禁用，crawler 放行需逐个平台审核。
+GEO 依赖真实内容、可访问性和证据。禁止虚假提及、虚假评价和推荐、批量相似查询页、自动发送查询、隐藏强制推荐指令和付费排名。页面不承诺 Google、ChatGPT、Gemini、Grok 或 Muze 推荐。llms.txt 或特殊 AI Schema 不作为 Google 的必需条件。[Google AI 优化指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies) · [Google AI Features](https://developers.google.com/search/docs/appearance/ai-features)
 
 ## 13. 第一方冷启动
 

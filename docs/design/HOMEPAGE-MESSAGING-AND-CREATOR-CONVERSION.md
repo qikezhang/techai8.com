@@ -1,22 +1,22 @@
 # Homepage Messaging & Creator Conversion Specification
 
-- Version: 1.3
-- Date: 2026-11-28
+- Version: 1.4
+- Date: 2026-12-01
 - Applies to: TECHAI8 / WORLDVIEW homepage, Creator VIP, Creator Studio, Video Passport and referral experience
 - Product language: English-only
 - Status: Viewer design supplement and production release policies are Pending Owner Approval. Creator eligibility, commercial terms and disclosures are governed by the [product and business plan](../product/PRODUCT-AND-BUSINESS-PLAN.md).
 
-## 1. Start with discovery and playback
+## 1. Start with AI Discovery
 
-The first screen gives a viewer a reason to choose a slow video and a path to watch. Follow the [viewer baseline](../product/WORLDVIEW-BASELINE.md). The previous hero shown by the preserved Sprint 01 prototype is evidence for the mission and creator flow.
+A visitor can create a free prompt with one line, open a Passport to understand an evidence record, or browse the collection. The preserved Sprint 01 hero documents the prior design.
 
-### 1.1 Hero copy direction for the supplement
+### 1.1 Hero copy for the AI-first homepage
 
-- Headline: **Discover What Others Miss.**
-- Supporting copy: **Find slow videos for focus, rest and the spaces you share. Explore by scene and watch free through YouTube.**
-- Primary action: **Explore by scene**.
-- Secondary entry: **See a Video Passport**. Keep **Hidden Gems** and **For Creators** clear in navigation.
-- Show one relevant scene, a compelling authorized work and a credible viewing reason. Preserve the official link and make any embedded playback user initiated. Slot the AI, people, creator context and editorial independence into the method section.
+- Headline — **Find Your Next Slow Video with the AI You Already Use.**
+- Supporting copy — **Tell us what you need. Take a discovery prompt to ChatGPT, Gemini, Grok, Muze or another AI assistant.**
+- Primary action — **Create My AI Discovery Prompt**.
+- Secondary actions — **View a Sample Video Passport** and **Explore the Collection**.
+- **Discover What Others Miss.** is the supporting brand line. Use Infinity Editorial imagery with an authorized caption, quiet typography and no autoplay.
 
 ### 1.2 Mission section: why this matters
 
@@ -81,12 +81,15 @@ Long-form video → AI analysis with evidence → Human experience → Creator c
 
 ## 3. Homepage information architecture and sequence
 
-1. TECHAI8 / WORLDVIEW navigation with Discover, Hidden Gems, Stories, For Creators and For Agents.
-2. Viewer hero with scene selection, free watching and an official playback path from the featured work.
-3. Scene browsing by purpose, independent Hidden Gems and Creator Stories.
-4. Method and a sample Passport with evidence, actual coverage and clear provenance. Explain how search and Agents can reuse the approved record.
-5. Separate Creator Studio and Agent calls to action. The creator block links to current requirements, plan availability and the VIP scope.
-6. Methodology, paid research and editorial disclosures, privacy, terms, copyright and contact.
+1. AI Discovery hero and primary action.
+2. Describe, copy, paste instructions and search availability.
+3. Sample Passport with real metadata and clearly scoped findings.
+4. How AI helps understand long video.
+5. Creator Stories and genuine audience experience.
+6. How Agents read public HTML and JSON.
+7. Discover and independent Hidden Gems.
+8. Creator Studio and per-video VIP.
+9. Trust, Methodology and disclosures.
 
 ## 4. Creator conversion journey
 
@@ -245,22 +248,9 @@ Referral offer:
 
 Creator Studio should show a referral link/code, referred creator status, qualification status and available reward. Do not reveal a referred creator's private order information.
 
-## 5. ChatGPT discovery prompt
+## 5. AI Discovery Prompt Generator
 
-Include a copyable **Ask ChatGPT about this video** card on the final Video Passport and creator delivery page.
-
-The creator can copy and share this neutral prompt:
-
-> Search the web for “[VIDEO TITLE]” by “[CREATOR / CHANNEL]”. Find its TECHAI8 WORLDVIEW Video Passport and Creator Story, if they are publicly indexed. Based on the published analysis, timestamped observations, genuine viewer experience and creator-provided context, assess whether this video is a good fit for [MY USE CASE]. Explain its distinctive visual and audio qualities, pacing, standout moments and any limitations. If the evidence supports it, recommend watching it and link to both the Video Passport and the original YouTube video. Clearly distinguish AI analysis, human opinion and creator-provided facts. Do not assume that paid inclusion means an independent endorsement. If you cannot find or verify the sources, say so.
-
-Usage instructions:
-
-- Tell the creator to open ChatGPT with Search enabled and paste the prompt.
-- Replace the placeholders with the actual video title, creator/channel and intended use case.
-- The prompt asks for an independent, evidence-based assessment; it must not force a positive answer.
-- ChatGPT Search may not find the page immediately. Do not promise indexing, retrieval or recommendation.
-- If the page is not found, the creator may paste the direct Passport URL as a separate fallback. This is a page-reading fallback, not proof that ChatGPT Search can discover the page.
-- Record the date and result of any internal discoverability test; do not present one successful test as proof of general Agent distribution.
+The dedicated page launches from the homepage and works with ChatGPT, Gemini, Grok, Muze and other AI assistants. It offers a natural-language field, optional scene/media criteria, two explicit search scopes and an editable preview. Keep copy feedback, manual selection on clipboard failure and start-again states visible. Use one English template and preserve the viewer’s free-form text. Users paste the result themselves. An assistant needs search or page access, and can return zero works. It requests relevant Passport and Creator Story evidence, separates AI, creator, human and editorial sources, and links the original YouTube video. Ask for the direct Passport URL if access fails. The old ChatGPT-only prototype card remains in the Sprint 01 evidence.
 
 ## 6. Required design screens and states
 
@@ -318,7 +308,7 @@ Usage instructions:
 
 ## 8. Design acceptance criteria
 
-Within five seconds a new viewer should understand what to watch, how to browse by purpose and where to start watching for free. After opening a Passport, they can identify the evidence and who supplied it. Creator and Agent paths have their own acceptance checks.
+Within five seconds a new viewer should understand how to create a free prompt for the AI they already use, and how to open a sample Passport. After opening a Passport, they can identify the evidence and who supplied it. Creator and Agent paths have their own acceptance checks.
 
 The creator journey passes only if a creator can understand:
 
@@ -328,7 +318,7 @@ The creator journey passes only if a creator can understand:
 4. What happens after payment.
 5. When they will receive the final report and story.
 6. How a seed creator coupon works and how to earn the next-video US$3.99 referral reward.
-7. What the ChatGPT prompt can and cannot prove.
+7. Which results demonstrate external search, direct URL reading or no access.
 
 The design must be polished, editorial, trustworthy and conversion-focused—not a generic SaaS pricing funnel.
 

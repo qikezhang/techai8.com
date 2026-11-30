@@ -1,20 +1,21 @@
 # 当前规范与文档权威顺序
 
-2026-11-28。团队按领域使用下表中的唯一主文档。支持性设计、流程和证据引用其规则。确定变更时先改所属主文档，再更新受影响的验收、文案与索引。
+2026-12-01。团队按领域使用下表中的唯一主文档。支持性设计、流程和证据引用其规则。确定变更时先改所属主文档，再更新受影响的验收、文案与索引。
 
 | 领域 | 唯一权威文档 | 管辖内容 |
 |---|---|---|
-| 观众产品 | [WORLDVIEW-BASELINE](product/WORLDVIEW-BASELINE.md) | 三个核心能力、场景词表、观众播放和连续性、社区范围 |
-| 商业与创作者规则 | [PRODUCT-AND-BUSINESS-PLAN](product/PRODUCT-AND-BUSINESS-PLAN.md) | 产品关系、准入与免费额度、Video Passport 维度、VIP、价格和广告边界、编辑独立和披露 |
-| 语言与 Agent 内容 | [LANGUAGE-AND-AGENT-STRATEGY](product/LANGUAGE-AND-AGENT-STRATEGY.md) | 英语产品和标准输出、原始语言字段、跨语言检索 |
+| 观众产品 | [WORLDVIEW-BASELINE](product/WORLDVIEW-BASELINE.md) | AI-first 三个核心能力、Prompt Generator、辅助发现、场景与播放 |
+| 商业与创作者规则 | [PRODUCT-AND-BUSINESS-PLAN](product/PRODUCT-AND-BUSINESS-PLAN.md) | 产品关系、三条分发路径与 GEO、准入与免费额度、Video Passport 维度、VIP、价格和广告边界、编辑独立和披露 |
+| 语言与 Agent 内容 | [LANGUAGE-AND-AGENT-STRATEGY](product/LANGUAGE-AND-AGENT-STRATEGY.md) | 英语 UI、提示词与标准输出、原始语言字段、跨语言检索 |
 | 工程实现 | [DEVELOPMENT-AND-DEPLOYMENT-PLAN](engineering/DEVELOPMENT-AND-DEPLOYMENT-PLAN.md) | API、媒体、播放、账户、额度、交易、发布与实现门槛 |
+| Passport 数据契约 | [VIDEO-PASSPORT-CONTRACT](engineering/VIDEO-PASSPORT-CONTRACT.md) | 八维 JSON、来源、范围、发布白名单及 HTML/REST/MCP 一致性 |
 | 运行构建与发布 | [DEPLOYMENT](../DEPLOYMENT.md) | Cloudflare Pages、本地构建命令、预览/生产证据和回滚门槛 |
 | 独立 Channel3 资产 | [CHANNEL3-OAUTH-PROTECTION](engineering/CHANNEL3-OAUTH-PROTECTION.md) | 固定源码与 URL、构建、部署与回滚保护 |
 | 运营 | [COLD-START-OPERATIONS-PLAN](operations/COLD-START-OPERATIONS-PLAN.md) | 观众样板、创作者招募、真人研究、成本和合规运营 |
 | 视觉方向 | [VISUAL-DESIGN-PLAN](design/VISUAL-DESIGN-PLAN.md) | 视觉层级、交互、响应式与品牌原则 |
 | 设计交付和放行 | [VISUAL-DESIGN-EXECUTION-BRIEF](design/VISUAL-DESIGN-EXECUTION-BRIEF.md) | Sprint 交付要求、观众设计差异验收和负责人签收 |
 | 项目范围与历史保护 | [PROJECT-UPGRADE-AND-ARCHIVE-PLAN](upgrade/PROJECT-UPGRADE-AND-ARCHIVE-PLAN.md) | 仓库、路径、迁移限制和归档 |
-| 计划与依赖 | [ROADMAP](ROADMAP.md) | 设计门槛、观众 V1–V4、R1–R6、运营里程碑与状态 |
+| 计划与依赖 | [ROADMAP](ROADMAP.md) | P0–P5 主线、设计门槛、V1–V4 与 R1–R6 后续交付 |
 
 ## 如何处理冲突
 

@@ -1,14 +1,14 @@
 # TECHAI8 Infinity 8 / WORLDVIEW
 # 全站视觉设计与体验规范（Visual Design & Experience Plan）
 
-- 版本：V1.1
-- 日期：2026-11-28
+- 版本：V1.2
+- 日期：2026-12-01
 - 主站：https://techai8.com
 - 品牌：TECHAI8 ∞ — Technology. AI. Infinite Possibilities.
 - 产品：WORLDVIEW
 - 设计方向：Infinity Editorial — Technology, Art & Human Experience
 
-> 本文件是视觉设计规范。具体设计冲刺任务、交付物、阶段和验收以 [视觉设计完整执行任务书](VISUAL-DESIGN-EXECUTION-BRIEF.md) 为准。高保真原型和验收证据见 [设计验收报告](DESIGN-REVIEW-REPORT.md)。场景、播放和设备体验补充设计仍待完成和签收。
+> 本文件是视觉设计规范。具体设计冲刺任务、交付物、阶段和验收以 [视觉设计完整执行任务书](VISUAL-DESIGN-EXECUTION-BRIEF.md) 为准。高保真原型和验收证据见 [设计验收报告](DESIGN-REVIEW-REPORT.md)。AI Discovery 补充设计独立于保留的 Sprint 01。播放和设备扩展依据 V1–V4 另测。
 
 ## 1. 设计目标
 
@@ -51,7 +51,7 @@ TECHAI8 要像一家拥有独立审美和专业编辑能力的 AI 原生发现�
 
 **AI Understands. People Experience. Together, We Discover.**
 
-免费慢视频发现、观看与内容理解产品，首先服务观众按用途选择。
+免费 AI-first 慢视频发现与理解产品。主入口供观众准备给常用 AI 的提示词。
 
 ### Video Story VIP
 
@@ -190,7 +190,7 @@ Codex 先给出三个黑白方向及应用示意，待负责人选择后再定�
 
 ### 7.1 首页
 
-首屏讲清免费的慢视频场景发现和官方观看，主入口进入 Discover。Hidden Gems、Passport 和故事作为直接延伸。创作者与 Agent 入口在独立区块。首页英语文案和信息顺序见 [首页专项规范](HOMEPAGE-MESSAGING-AND-CREATOR-CONVERSION.md)。初次访客应能从首屏辨认适合自己当下的用途和下一步。
+首屏主行动为 **Create My AI Discovery Prompt**，双次行动提供样板 Passport 和辅助 Discover。使用 Infinity Editorial 的电影感影像、克制排版、明暗节奏和可核验图注。用户从提示词开始，再读 Passport、长视频分析方法、故事和体验、Agent 公开数据、Discover/Hidden Gems、Creator Studio/VIP、信任披露。 [首页专项规范](HOMEPAGE-MESSAGING-AND-CREATOR-CONVERSION.md)
 
 ### 7.2 Discover
 
@@ -477,7 +477,7 @@ Codex 必须创建（完整执行顺序见 VISUAL-DESIGN-EXECUTION-BRIEF.md）�
 - 保留 Hugo + Blowfish。
 - 优先使用主题配置、局部模板覆盖和自定义 CSS。
 - 不大规模修改主题 submodule 内部文件。
-- 自定义组件放在项目 layouts/assets。
+- 隔离切片组件放在 worldview/ 与本地设计补充目录，由 Hugo 环境挂载。
 - WORLDVIEW 新产品只做英语；保留现有历史语言 URL，未经 URL 审计不得删除或重定向。
 - 保留 Channel3 OAuth 页面。
 - 不删除旧内容，先执行升级计划。
@@ -486,7 +486,7 @@ Codex 必须创建（完整执行顺序见 VISUAL-DESIGN-EXECUTION-BRIEF.md）�
 
 ## 15. 设计到实现
 
-依照 [执行任务书](VISUAL-DESIGN-EXECUTION-BRIEF.md) 评审既有交付和新增观众设计，取得完整签收后进入 R1。后续阶段和验证见 [路线图](../ROADMAP.md)。
+依照 [执行任务书](VISUAL-DESIGN-EXECUTION-BRIEF.md) 并行评审原有设计和本地 AI-first 切片。负责人签收是公开放行门槛。后续阶段和验证见 [路线图](../ROADMAP.md)。
 
 ## 16. 最终验收
 
@@ -505,7 +505,7 @@ Codex 必须创建（完整执行顺序见 VISUAL-DESIGN-EXECUTION-BRIEF.md）�
 - WORLDVIEW 新产品 UI 和标准内容均为英语；原始非英语标题显示正常，Agent 跨语言查询按测试集验收。
 - 页面性能达标。
 
-**设计总原则：用户先看到优秀作品，再理解作品故事；创作者先看到专业价值，再理解服务价格；Agent 获得结构清晰、来源明确、机器可读的数据。**
+**设计总原则：观众先知道如何向自己的 AI 表达需求，再通过 Passport 与 Story 理解作品；创作者先看到专业价值，再理解服务价格；Agent 获得结构清晰、来源明确、机器可读的数据。**
 
 TECHAI8 ∞ — Technology. AI. Infinite Possibilities.
 
