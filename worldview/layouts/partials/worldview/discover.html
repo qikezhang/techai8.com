@@ -3,6 +3,7 @@
   <h1>Explore the Collection</h1>
   <p class="lede">Open a Passport to see the source and where each work’s assessment stands.</p>
 </section>
+{{ if eq hugo.Environment "worldview" }}
 <section class="wrap section feature">
   {{ partial "worldview/cover.html" (dict "caption" "Source thumbnail · Local review") }}
   <div>
@@ -13,7 +14,10 @@
     <p><a class="text-link" href="{{ "/ai-discovery/" | relURL }}">Create My AI Discovery Prompt</a></p>
   </div>
 </section>
+{{ else }}
+<section class="wrap section feature"><h2>Video Passports</h2><div><p>Published Passports will appear here after review and creator authorization.</p><a class="text-link" href="{{ "/ai-discovery/" | relURL }}">Create My AI Discovery Prompt</a></div></section>
+{{ end }}
 <section class="wrap section feature" id="hidden-gems">
   <h2>Hidden Gems</h2>
-  <p>Independent editorial selections will appear here after review. The preview currently has no selections.</p>
+  <p>Independent editorial selections will appear here after review.</p>
 </section>

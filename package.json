@@ -1,0 +1,8 @@
+{
+  "name": "techai8-worldview",
+  "private": true,
+  "dependencies": {
+    "@supabase/supabase-js": "2.89.0",
+    "tus-js-client": "4.3.1"
+  }
+}

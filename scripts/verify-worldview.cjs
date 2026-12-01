@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const origin = process.env.TECHAI8_WORLDVIEW_ORIGIN || 'http://127.0.0.1:8788';
 const prototype = process.env.TECHAI8_DESIGN_ORIGIN || 'http://127.0.0.1:8787/ai-first/?page=prompt';
 const chrome = process.env.TECHAI8_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const routes = ['/', '/ai-discovery/', '/video/northern-lights/', '/stories/northern-lights/', '/discover/', '/developers/', '/methodology/'];
+const routes = ['/', '/ai-discovery/', '/video/northern-lights/', '/stories/northern-lights/', '/discover/', '/developers/', '/methodology/', '/creator-studio/', '/creator-privacy/'];
 const widths = [360, 390, 768, 1024, 1440, 1920];
 const legacy = [
   '/en/', '/zh-hant/', '/ja/', '/about/', '/zh-hant/about/', '/ja/about/',

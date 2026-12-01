@@ -4,7 +4,7 @@
 
 ## 本地隔离构建
 
-使用 Hugo Extended 0.148.2 和已固定的 Blowfish 子模块。在规范工作区根目录执行。
+使用 Hugo Extended 0.148.2、Node.js 22 或更新版本，以及已固定的 Blowfish 子模块。在规范工作区根目录执行。
 
 ```sh
 git submodule update --init --recursive
@@ -14,7 +14,7 @@ HUGO_RESOURCEDIR="$BUILD_DIR/resources" ./build.sh "$BUILD_DIR/site" \
 ./scripts/check-channel3.sh build "$BUILD_DIR/site"
 ```
 
-`build.sh` 构建后检查两个 Channel3 静态文件。常规验证使用新目录，避免已有 `public/` 内容影响结果。直接运行 Hugo 的任何流程也必须执行 Channel3 构建检查。
+`build.sh` 构建后检查两个 Channel3 静态文件。常规验证使用新目录，避免已有 `public/` 内容影响结果。使用锁定的 npm 依赖生成 Creator Studio 的同源脚本。Cloudflare Preview 使用 `preview` 环境，构建为整站添加禁索引响应头。直接运行 Hugo 的任何流程也必须执行 Channel3 构建检查。
 
 ## 预览与生产门槛
 
@@ -29,3 +29,5 @@ HUGO_RESOURCEDIR="$BUILD_DIR/resources" ./build.sh "$BUILD_DIR/site" \
 ```
 
 远程回滚须经批准，在 Pages 选定已核验的合格生产版本。恢复后复核主页、历史 URL、Sitemap、robots 和两个精确 OAuth 路径。真实密钥只进入批准的密钥环境。在引入任何真实密钥之前补齐 `.env` / `.env.*` ignore。
+
+Creator Studio Beta 的测试、部署配置及未通过的发布门槛见 [Creator Studio Beta 发布记录](docs/engineering/CREATOR-STUDIO-BETA-RELEASE.md)。

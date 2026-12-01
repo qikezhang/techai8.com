@@ -38,3 +38,6 @@ googleAnalytics = ""
   [[module.mounts]]
     source = "worldview/schema"
     target = "assets/worldview"
+  [[module.mounts]]
+    source = "worldview/assets"
+    target = "assets"

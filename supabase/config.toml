@@ -1,0 +1,9 @@
+project_id = "techai8-worldview"
+
+[functions.creator-studio]
+# The function verifies the Supabase access token and email confirmation itself.
+verify_jwt = false
+
+[functions.creator-studio-worker]
+# Workers authenticate with a distinct role token checked inside the function.
+verify_jwt = false

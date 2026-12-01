@@ -17,3 +17,7 @@
 1. 签收 AI-first 设计补充、品牌方向和原高保真。
 2. 确认第一方长视频的公开视频资格、素材许可、可调用的隔离内部执行条件，以及批准公开样板用于小样本人工验证。
 3. 另行批准 Cloudflare 放行、公开材料与抓取策略，以及正式商业模型条款、年龄、地区、权利、项目级付费服务、预算、研究、定价和退款。
+
+## Creator Studio Beta
+
+`codex/worldview-creator-studio-beta` 已实现 Creator Studio、Supabase 迁移与 Edge Functions、持久化任务、VPS 媒体处理和私有 Passport 交付路径。隔离数据库、Hugo 构建和 VPS 合成素材已验证。托管 Preview、生产发布、真实测试用户及 Antigravity 视频回合继续等待对应环境和输入。 [发布记录](docs/engineering/CREATOR-STUDIO-BETA-RELEASE.md)

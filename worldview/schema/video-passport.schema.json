@@ -29,6 +29,13 @@
     "publication_status",
     "updated_at"
   ],
+  "allOf": [
+    {
+      "if": { "properties": { "publication_status": { "const": "private" } } },
+      "then": { "properties": { "canonical_url": { "type": "null" } } },
+      "else": { "properties": { "canonical_url": { "type": "string" } } }
+    }
+  ],
   "properties": {
     "schema_version": {
       "const": "1.0.0"
@@ -39,7 +46,7 @@
       "pattern": "^wv_[a-z0-9_]+$"
     },
     "canonical_url": {
-      "type": "string",
+      "type": ["string", "null"],
       "minLength": 1,
       "pattern": "^https://techai8\\.com/video/[a-z0-9-]+/$"
     },
@@ -396,6 +403,7 @@
     },
     "publication_status": {
       "enum": [
+        "private",
         "local_sample",
         "published",
         "withdrawn"

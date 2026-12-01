@@ -116,6 +116,19 @@ function validate(record) {
   }
 }
 
+if (process.argv[2] === '--private-report') {
+  assert.equal(process.argv.length, 4, 'Supply one private Passport file');
+  const record = read(process.argv[3]);
+  validate(record);
+  assert.equal(record.publication_status, 'private');
+  assert.equal(record.review_status, 'reviewed');
+  assert.equal(record.coverage.method, 'sampled');
+  assert.ok(record.evidence.some(item => item.source.role === 'ai' && item.review_status === 'reviewed'));
+  assert.ok(Object.values(record.dimensions).every(finding => finding.review_status === 'reviewed'));
+  console.log('Private Passport schema and evidence checks passed.');
+  process.exit(0);
+}
+
 const source = read(path.join(root, 'worldview/data/worldview/passports/northern.json'));
 validate(source);
 for (const filename of process.argv.slice(2)) {

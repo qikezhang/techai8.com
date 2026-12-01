@@ -35,3 +35,8 @@ node_modules/
 /.worldview-work/
 .env
 .env.*
+
+# Creator Studio Python and Supabase CLI local files
+__pycache__/
+/supabase/.branches/
+/supabase/.temp/

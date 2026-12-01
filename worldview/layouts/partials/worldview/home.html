@@ -7,9 +7,9 @@
       <div class="actions">
         <a class="button primary" href="{{ "/ai-discovery/" | relURL }}">Create My AI Discovery Prompt</a>
       </div>
-      <a class="text-link" href="{{ "/video/northern-lights/" | relURL }}">View a Sample Video Passport</a>
+      {{ if eq hugo.Environment "worldview" }}<a class="text-link" href="{{ "/video/northern-lights/" | relURL }}">View a Sample Video Passport</a>{{ end }}
     </div>
-    {{ partial "worldview/cover.html" (dict "caption" "Northern Lights · A Living Reverie of Nature · First-party review sample" "eager" true) }}
+    {{ if eq hugo.Environment "worldview" }}{{ partial "worldview/cover.html" (dict "caption" "Northern Lights · A Living Reverie of Nature · First-party review sample" "eager" true) }}{{ end }}
   </div>
 </section>
 <section class="wrap section">
@@ -20,6 +20,7 @@
     <li><strong>Paste into your AI.</strong> Use a session with web search if available. Results depend on access and evidence.</li>
   </ol>
 </section>
+{{ if eq hugo.Environment "worldview" }}
 <section class="band">
   <div class="wrap section feature">
     <div>
@@ -28,12 +29,13 @@
       <p>See how a Passport records source details, eight dimensions of video analysis and which parts still need evidence.</p>
     </div>
     <div>
-      <p>{{ .title }}</p>
-      <p class="muted">{{ .creator.name }} · First-party sample</p>
+      <p>{{ .record.title }}</p>
+      <p class="muted">{{ .record.creator.name }} · First-party sample</p>
       <a class="text-link" href="{{ "/video/northern-lights/" | relURL }}">Read the sample Passport</a>
     </div>
   </div>
 </section>
+{{ end }}
 <div class="wrap">
   <section class="section feature">
     <h2>Understanding long video</h2>
@@ -41,7 +43,7 @@
   </section>
   <section class="section feature">
     <h2>Creator Stories &amp; audience experience</h2>
-    <div><p>Creator Stories document how a work came together. Audience experience records what real viewers observed, with consent and any research compensation disclosed.</p><a class="text-link" href="{{ "/stories/northern-lights/" | relURL }}">Read the sample Creator Story</a></div>
+    <div><p>Creator Stories document how a work came together. Audience experience records what real viewers observed, with consent and any research compensation disclosed.</p>{{ if eq hugo.Environment "worldview" }}<a class="text-link" href="{{ "/stories/northern-lights/" | relURL }}">Read the sample Creator Story</a>{{ end }}</div>
   </section>
   <section class="section feature">
     <h2>Open knowledge for AI</h2>
@@ -49,11 +51,11 @@
   </section>
   <section class="section feature">
     <h2>Explore the collection</h2>
-    <div><p>Browse sample work directly. Hidden Gems is selected independently of commissioned services.</p><a class="text-link" href="{{ "/discover/" | relURL }}">Explore the Collection</a> <a class="text-link" href="{{ "/discover/#hidden-gems" | relURL }}">Hidden Gems</a></div>
+    <div><p>Browse published Video Passports and independent Hidden Gems selections.</p><a class="text-link" href="{{ "/discover/" | relURL }}">Explore the Collection</a> <a class="text-link" href="{{ "/discover/#hidden-gems" | relURL }}">Hidden Gems</a></div>
   </section>
   <section class="section feature" id="for-creators">
     <h2>Creator Studio &amp; Video Story VIP</h2>
-    <p>Creator Studio is the planned workspace for verified channels. Its promotion offers two free AI-only analyses per channel per UTC day. Creators can commission enhanced research and stories per video when VIP is available.</p>
+    <div><p>Verify your YouTube channel and submit an eligible public video for a free AI-only Passport.</p><a class="text-link" href="{{ "/creator-studio/" | relURL }}">Open Creator Studio</a></div>
   </section>
   <section class="section feature">
     <h2>Trust &amp; Methodology</h2>

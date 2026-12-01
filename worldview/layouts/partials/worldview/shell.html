@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .title }}{{ if not .page.IsHome }} · WORLDVIEW{{ end }}</title>
   <meta name="description" content="{{ .description }}">
-  <meta name="robots" content="noindex, nofollow, noarchive">
+  {{ if or (ne hugo.Environment "production") (eq .page.Params.view "studio") }}<meta name="robots" content="noindex, nofollow, noarchive">{{ end }}
   <link rel="canonical" href="{{ .canonical | default (printf "https://techai8.com%s" .page.RelPermalink) }}">
   {{ with .page.OutputFormats.Get "json" }}{{ if not $.page.IsHome }}
   <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="Video Passport JSON">
   {{ end }}{{ end }}
   <link rel="preload" href="{{ (resources.Get "worldview/instrument-serif.woff2").RelPermalink }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ (resources.Get "worldview/worldview.css").RelPermalink }}">
+  {{ if eq .page.Params.view "studio" }}
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="{{ (resources.Get "worldview/studio.css" | fingerprint).RelPermalink }}">
+  {{ $studio := resources.Get "worldview/studio.js" | js.Build (dict "format" "esm" "target" "es2022" "minify" true) | fingerprint }}
+  <script src="{{ $studio.RelPermalink }}" integrity="{{ $studio.Data.Integrity }}" type="module"></script>
+  {{ end }}
   {{ if eq .page.Params.view "prompt" }}
   <script src="{{ (resources.Get "worldview/prompt.js").RelPermalink }}" defer></script>
   {{ end }}
@@ -24,6 +30,7 @@
       <nav aria-label="Main navigation">
         <a href="{{ "/ai-discovery/" | relURL }}"{{ if eq .page.Params.view "prompt" }} aria-current="page"{{ end }}>AI Discovery</a>
         <a href="{{ "/discover/" | relURL }}"{{ if eq .page.Params.view "discover" }} aria-current="page"{{ end }}>Discover</a>
+        <a href="{{ "/creator-studio/" | relURL }}"{{ if eq .page.Params.view "studio" }} aria-current="page"{{ end }}>Creator Studio</a>
         <a href="{{ "/developers/" | relURL }}"{{ if eq .page.Params.view "developers" }} aria-current="page"{{ end }}>For Agents</a>
       </nav>
     </div>
