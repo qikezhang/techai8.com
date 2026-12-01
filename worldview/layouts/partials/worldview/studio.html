@@ -1,0 +1,14 @@
+{{ $url := os.Getenv "HUGO_STUDIO_SUPABASE_URL" }}
+{{ $key := os.Getenv "HUGO_STUDIO_SUPABASE_PUBLISHABLE_KEY" }}
+{{ $captcha := os.Getenv "HUGO_STUDIO_TURNSTILE_SITE_KEY" }}
+{{ $configured := and (findRE "^https://[a-z0-9-]+[.]supabase[.]co$" $url) (findRE "^sb_publishable_[A-Za-z0-9_-]+$" $key) (findRE "^[A-Za-z0-9_-]{10,100}$" $captcha) }}
+<div class="wrap studio" id="studio"{{ if $configured }} data-url="{{ $url }}" data-key="{{ $key }}" data-captcha="{{ $captcha }}" data-google="{{ eq (os.Getenv "HUGO_STUDIO_GOOGLE_OAUTH") "true" }}"{{ end }}>
+  <header class="studio-title">
+    <h1>Creator Studio</h1>
+    <p class="lede">Submit your public videos for an AI-only Video Passport.</p>
+  </header>
+  <p role="status" id="studio-status" class="studio-status">{{ if $configured }}Connecting to Creator Studio…{{ else }}Creator Studio sign-in is unavailable.{{ end }}</p>
+  <noscript><p>Enable JavaScript to sign in and manage submissions.</p></noscript>
+  <div id="studio-view"></div>
+  <footer class="studio-footer"><a class="text-link" href="{{ "/creator-privacy/" | relURL }}">Creator Studio Privacy</a></footer>
+</div>

@@ -1,0 +1,17 @@
+{{ $record := .record }}
+<section class="wrap section page-intro">
+  <p class="eyebrow">Creator Story sample · First-party work</p>
+  <h1>{{ $record.creator_story.title }}</h1>
+  <p class="lede">{{ $record.creator_story.summary }}</p>
+</section>
+<div class="wrap">
+  {{ partial "worldview/cover.html" (dict "caption" "Northern Lights · Source thumbnail · Local review") }}
+  <section class="section feature">
+    <h2>The way the work is presented</h2>
+    <div><p>{{ $record.creator_story.body }}</p>
+      <p>Story status: {{ humanize $record.creator_story.status }}.<br>Source: {{ $record.creator_story.provenance.label }} ({{ humanize $record.creator_story.provenance.role }}).</p>
+      <p>{{ $record.disclosures.relationship }} {{ $record.disclosures.commission }} {{ $record.disclosures.research_compensation }}</p>
+    </div>
+  </section>
+  <div class="actions last-actions"><a class="button primary" href="{{ "/video/northern-lights/" | relURL }}">Read the Video Passport</a> <a class="text-link" href="{{ $record.source_video_url }}">Watch on YouTube</a></div>
+</div>

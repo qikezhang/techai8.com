@@ -1,0 +1,8 @@
+{{ $small := resources.Get "worldview/northern-640.webp" }}
+{{ $large := resources.Get "worldview/northern-1280.webp" }}
+<figure class="cover">
+  <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1280w"
+    sizes="(min-width: 64rem) 48vw, 100vw" width="1280" height="720" alt="Green northern lights above a rocky coast in the source thumbnail"
+    {{ if .eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+  <figcaption>{{ .caption }}</figcaption>
+</figure>

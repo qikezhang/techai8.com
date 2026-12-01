@@ -1,3 +1,13 @@
+> ARCHIVED — LEGACY REFERENCE ONLY
+>
+> Archived on: 2026-11-27
+> Original path: `/LANGUAGE-CLEANUP-SUMMARY.md`
+> Source commit: `f4cf032`
+> Original date: 2025-08-28
+> Current replacement: [WORLDVIEW documentation](../../product/LANGUAGE-AND-AGENT-STRATEGY.md)
+
+---
+
 # 多语言配置清理完成总结
 
 ## 🎯 任务完成状态

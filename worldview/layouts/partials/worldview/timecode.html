@@ -1,0 +1,6 @@
+{{- $start := float .start_seconds -}}
+{{- $end := float .end_seconds -}}
+{{- $whole := int $start -}}
+{{- $minutes := div $whole 60 -}}
+{{- printf "%02d:%02d" $minutes (mod $whole 60) -}}
+{{- if gt $end $start }} to {{ printf "%02d:%02d" (div (int $end) 60) (mod (int $end) 60) }}{{ end -}}

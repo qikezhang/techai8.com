@@ -1,0 +1,44 @@
+googleAnalytics = ""
+
+[params.adsense]
+  publisher_id = ""
+
+[privacy.googleAnalytics]
+  disable = true
+
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "worldview/content"
+    target = "content"
+    lang = "en"
+    excludeFiles = ["video/northern-lights/**", "stories/northern-lights/**"]
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "worldview/layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "worldview/data"
+    target = "data"
+  [[module.mounts]]
+    source = "docs/design/sprint-01/ai-first"
+    target = "assets/worldview"
+    includeFiles = ["worldview.css", "prompt.js"]
+  [[module.mounts]]
+    source = "docs/design/sprint-01/assets"
+    target = "assets/worldview"
+    includeFiles = ["instrument-serif.woff2", "instrument-serif-OFL.txt"]
+  [[module.mounts]]
+    source = "worldview/schema"
+    target = "assets/worldview"
+  [[module.mounts]]
+    source = "worldview/assets"
+    target = "assets"

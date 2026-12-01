@@ -1,0 +1,2 @@
+{{ $data := site.Data.worldview.passports.northern }}
+{{ partial "worldview/shell.html" (dict "page" . "title" "WORLDVIEW — Find your next slow video" "description" "Find slow videos with the AI you already use. Create a free discovery prompt or explore a Video Passport." "body" (partial "worldview/home.html" (dict "record" $data))) }}

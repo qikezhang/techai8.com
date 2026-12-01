@@ -1,0 +1,4 @@
+{{ with . }}
+  {{ if .url }}<a class="text-link" href="{{ .url }}">{{ .label }}</a>{{ else }}{{ .label }}{{ end }}
+  ({{ humanize .role }})
+{{ end }}

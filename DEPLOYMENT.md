@@ -1,211 +1,33 @@
-# TechAI8.com 部署指南
+# TECHAI8 部署与发布
 
-本文档介绍 TechAI8.com 的自动化部署流程和配置。
+生产域名为 [techai8.com](https://techai8.com/)，由 Cloudflare Pages 项目 `techai8-com` 托管。GitHub `qikezhang/techai8.com` 的 `3732473` 存在 Cloudflare Pages App 成功检查。仓库无根级 GitHub Actions workflow。观察到的链路和控制台待确认项见 [部署审计](docs/upgrade/DEPLOYMENT-AUDIT.md)。
 
-## 🚀 当前部署架构
+## 本地隔离构建
 
-### 自动化部署流程
-```
-本地开发 → GitHub → GitHub Actions → Hugo 构建 → Cloudflare VPS → https://techai8.com
-```
+使用 Hugo Extended 0.148.2、Node.js 22 或更新版本，以及已固定的 Blowfish 子模块。在规范工作区根目录执行。
 
-### 仓库结构
-- **主仓库**: `https://github.com/qikezhang/techai8.com` (网站代码)
-- **文档仓库**: `https://github.com/qikezhang/techai8.op` (技术文档)
-- **生产域名**: `https://techai8.com`
-
-## 📝 日常部署流程
-
-### 本地开发
-```bash
-# 1. 启动开发服务器
-./start-server.sh
-# 或者
-hugo server -D
-
-# 2. 访问本地预览
-open http://localhost:1313
+```sh
+git submodule update --init --recursive
+BUILD_DIR="$(mktemp -d)"
+HUGO_RESOURCEDIR="$BUILD_DIR/resources" ./build.sh "$BUILD_DIR/site" \
+  --minify --noBuildLock --cacheDir "$BUILD_DIR/cache" --printPathWarnings
+./scripts/check-channel3.sh build "$BUILD_DIR/site"
 ```
 
-### 发布到生产环境
-```bash
-# 1. 提交所有更改
-git add .
-git commit -m "描述你的更改"
+`build.sh` 构建后检查两个 Channel3 静态文件。常规验证使用新目录，避免已有 `public/` 内容影响结果。使用锁定的 npm 依赖生成 Creator Studio 的同源脚本。Cloudflare Preview 使用 `preview` 环境，构建为整站添加禁索引响应头。直接运行 Hugo 的任何流程也必须执行 Channel3 构建检查。
 
-# 2. 推送到 GitHub
-git push origin main
+## 预览与生产门槛
 
-# 3. 自动部署 (无需手动操作)
-# GitHub Actions 会自动：
-# - 检测到推送
-# - 运行 Hugo 构建
-# - 部署到 Cloudflare VPS
-# - 更新 https://techai8.com
+1. 负责人在 Cloudflare Pages 核对 Git 连接、生产分支、部署触发、构建命令、输出目录、Hugo 版本、变量名称和回滚候选。未确认的账号配置按 **Pending Validation** 记录。
+2. 文档分支评审如需跳过 Pages 自动部署，在提交主题开头使用官方 `[CF-Pages-Skip]`。正式远程预览需确认 Preview/Production 隔离及允许的分支，禁索引并关闭旧站 Analytics 和 AdSense。付费、OAuth 回调和密钥环境与生产隔离。 [Cloudflare Pages 跳过构建规则](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/#skipping-a-build-via-a-commit-message)
+3. 在预览验收英语 WORLDVIEW、现有历史 URL、Sitemap、robots、性能和无障碍。生产发布须单独取得负责人明确批准。保留 SHA、Pages deployment ID、构建日志、验收和回滚目标。
+4. 每次放行和回滚验收验证两个 Channel3 URL 直接 GET 200。先验证已批准的候选部署，再验证生产。下列候选是曾通过检查的公开产物。选择之前仍须核对其当前可用性和生产回滚资格。 [Channel3 保护](docs/engineering/CHANNEL3-OAUTH-PROTECTION.md) · [回滚证据与步骤](docs/upgrade/DEPLOYMENT-AUDIT.md#回滚基线)
+
+```sh
+./scripts/check-channel3.sh http https://0ea65969.techai8-com.pages.dev
+./scripts/check-channel3.sh http
 ```
 
-### 部署状态检查
-- **GitHub Actions**: 查看构建日志
-- **网站状态**: 访问 https://techai8.com 确认更新
-- **构建时间**: 通常 2-5 分钟完成部署
+远程回滚须经批准，在 Pages 选定已核验的合格生产版本。恢复后复核主页、历史 URL、Sitemap、robots 和两个精确 OAuth 路径。真实密钥只进入批准的密钥环境。在引入任何真实密钥之前补齐 `.env` / `.env.*` ignore。
 
-## 🔧 技术配置详情
-
-### 当前部署架构
-- **托管平台**: Cloudflare VPS
-- **构建工具**: GitHub Actions + Hugo
-- **CDN**: Cloudflare 全球加速
-- **域名**: techai8.com (自动 HTTPS)
-
-### GitHub Actions 工作流
-当前使用的自动化部署配置已设置完成，包括：
-- 代码推送触发
-- Hugo 构建 (--minify)
-- 自动部署到 Cloudflare VPS
-- 域名和 SSL 自动配置
-
-### 替代部署选项 (备用方案)
-
-#### Vercel 部署
-1. 导入 GitHub 仓库到 Vercel
-2. 自动检测 Hugo 项目配置
-3. 一键部署和自定义域名
-
-#### Netlify 部署
-1. 连接 GitHub 仓库
-2. 构建命令: `hugo --minify`
-3. 发布目录: `public`
-
-## 自动化部署
-
-### GitHub Actions示例
-
-创建 `.github/workflows/deploy.yml`：
-
-```yaml
-name: Deploy Hugo site
-
-on:
-  push:
-    branches: [ main ]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v2
-      with:
-        submodules: true
-        fetch-depth: 0
-
-    - name: Setup Hugo
-      uses: peaceiris/actions-hugo@v2
-      with:
-        hugo-version: 'latest'
-        extended: true
-
-    - name: Build
-      run: hugo --minify
-
-    - name: Deploy
-      uses: peaceiris/actions-gh-pages@v3
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./public
-```
-
-## 域名配置
-
-### 自定义域名
-
-1. 在域名提供商处配置DNS记录
-2. 添加CNAME记录指向托管平台
-3. 在托管平台配置自定义域名
-
-### SSL证书
-
-大多数现代托管平台都提供免费的SSL证书：
-
-- GitHub Pages：自动提供
-- Netlify：自动提供
-- Vercel：自动提供
-
-## 性能优化
-
-### 1. 图片优化
-
-- 使用WebP格式
-- 压缩图片大小
-- 使用CDN加速
-
-### 2. 缓存配置
-
-在Web服务器配置中设置适当的缓存头：
-
-```nginx
-# Nginx示例
-location ~* \.(css|js|png|jpg|jpeg|gif|ico|svg)$ {
-    expires 1y;
-    add_header Cache-Control "public, immutable";
-}
-```
-
-### 3. 内容压缩
-
-启用Gzip或Brotli压缩：
-
-```nginx
-# Nginx示例
-gzip on;
-gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
-```
-
-## 监控和分析
-
-### Google Analytics
-
-在 `config.toml` 中添加：
-
-```toml
-googleAnalytics = "GA_TRACKING_ID"
-```
-
-### 其他分析工具
-
-- Plausible Analytics
-- Fathom Analytics
-- Cloudflare Analytics
-
-## 备份策略
-
-1. **代码备份**：使用Git版本控制
-2. **内容备份**：定期备份content目录
-3. **配置备份**：备份config.toml文件
-
-## 故障排除
-
-### 常见问题
-
-1. **构建失败**：检查Hugo版本兼容性
-2. **样式丢失**：检查baseURL配置
-3. **图片不显示**：检查静态文件路径
-
-### 调试技巧
-
-```bash
-# 本地调试
-hugo server --verbose --debug
-
-# 检查构建输出
-hugo --verbose
-```
-
-## 安全考虑
-
-1. **HTTPS**：始终使用HTTPS
-2. **CSP**：配置内容安全策略
-3. **更新**：定期更新Hugo和主题
-
----
-
-选择适合您需求的部署方案，开始发布您的网站吧！
+Creator Studio Beta 的测试、部署配置及未通过的发布门槛见 [Creator Studio Beta 发布记录](docs/engineering/CREATOR-STUDIO-BETA-RELEASE.md)。
