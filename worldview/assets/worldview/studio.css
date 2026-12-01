@@ -4,25 +4,25 @@
 .studio-title .lede { margin-top: .45rem; }
 .studio-status:empty { display: none; }
 .studio-status { padding: .8rem 1rem; border-left: 3px solid currentColor; overflow-wrap: anywhere; }
-.studio-panel { background: var(--panel, #161b1a); border: 1px solid var(--line, #34403b); border-radius: .4rem; padding: clamp(1rem, 4vw, 2rem); max-width: 53rem; }
+.studio-panel { background: var(--white); border: 1px solid var(--line); border-radius: .4rem; padding: clamp(1rem, 4vw, 2rem); max-width: 53rem; }
 .studio-panel.narrow { max-width: 34rem; }
 .studio-panel h2, .studio-panel h3 { margin-top: 0; }
 .studio-form { display: grid; gap: 1rem; align-items: start; max-width: 39rem; }
 .studio-form label { display: grid; gap: .4rem; }
-.studio-form input:not([type="checkbox"]), .studio-form textarea { width: 100%; min-width: 0; padding: .7rem; font: inherit; background: var(--bg, #101412); color: var(--text, #fff); border: 1px solid #63776b; border-radius: .25rem; }
+.studio-form input:not([type="checkbox"]), .studio-form textarea { width: 100%; min-width: 0; min-height: 44px; padding: .7rem; font: inherit; background: var(--paper); color: var(--ink); border: 1px solid #737b70; border-radius: .25rem; }
 .studio-form input[type="file"] { max-width: 100%; }
 .studio-form .studio-check { grid-template-columns: auto 1fr; align-items: start; }
 .studio-check input { margin-top: .4rem; }
 .studio-nav, .studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; }
-.studio-nav { margin-bottom: 2rem; padding-block: 1rem; border-block: 1px solid var(--line, #34403b); }
+.studio-nav { margin-bottom: 2rem; padding-block: 1rem; border-block: 1px solid var(--line); }
 .studio a[aria-current="page"] { text-decoration-thickness: .14em; }
 .studio .button { justify-self: start; white-space: normal; text-align: center; }
 .studio .button:disabled { opacity: .6; cursor: wait; }
 .studio-list { display: grid; gap: 1rem; padding: 0; list-style: none; }
-.studio-list > li { border-top: 1px solid var(--line, #34403b); padding-top: 1rem; }
+.studio-list > li { border-top: 1px solid var(--line); padding-top: 1rem; }
 .studio-list h3, .studio-list p { margin: 0 0 .5rem; overflow-wrap: anywhere; }
 .studio-footer { margin-top: 2.5rem; }
-.studio-code { display: block; padding: .75rem; overflow-wrap: anywhere; background: var(--bg, #101412); }
+.studio-code { display: block; padding: .75rem; overflow-wrap: anywhere; background: var(--paper); }
 .studio-quota, .studio-report dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: 1rem; }
 .studio-quota dd, .studio-report dd { margin: 0; }
 .studio-report summary { cursor: pointer; padding-block: .75rem; }

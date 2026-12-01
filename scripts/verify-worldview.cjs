@@ -167,6 +167,44 @@ async function verifyLayout(page, routesToCheck) {
   console.log(`${routesToCheck.length * widths.length} responsive, ${routesToCheck.length * 2} WCAG A/AA axe, ${routesToCheck.length} text-size checks passed.`);
 }
 
+async function verifyConfiguredStudio(browser, studioOrigin) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  try {
+    const errors = [];
+    let providerRequests = 0;
+    page.on('pageerror', error => errors.push(error.message));
+    // The UI fixture exercises the unauthenticated screens without an Auth request.
+    await page.route('https://**/*', route => {
+      if (route.request().url().startsWith('https://challenges.cloudflare.com/')) {
+        return route.fulfill({ contentType: 'text/javascript',
+          body: 'window.turnstile={ready:f=>f(),render:()=>1,remove:()=>{},reset:()=>{}};' });
+      }
+      providerRequests++;
+      return route.abort();
+    });
+    assert.equal((await page.goto(new URL('/creator-studio/', studioOrigin).href)).status(), 200);
+    await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor();
+    await page.getByRole('link', { name: 'Create an account' }).click();
+    await page.getByRole('heading', { name: 'Create an account' }).waitFor();
+    assert.equal(await page.getByLabel('Password').getAttribute('minlength'), '12');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.addScriptTag({ path: process.env.TECHAI8_AXE || require.resolve('axe-core/axe.min.js') });
+    const violations = await page.evaluate(async () => {
+      const result = await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+      return result.violations.map(({ id }) => id);
+    });
+    assert.deepEqual(violations, []);
+    await page.getByRole('link', { name: 'Sign in', exact: true }).click();
+    await page.getByRole('link', { name: 'Forgot your password?' }).click();
+    await page.getByRole('button', { name: 'Send reset link' }).waitFor();
+    assert.deepEqual(errors, []);
+    assert.equal(providerRequests, 0);
+    console.log('Configured Studio sign-in, sign-up and reset views passed at 390px, including axe.');
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: chrome });
   try {
@@ -198,6 +236,9 @@ async function verifyLayout(page, routesToCheck) {
     await verifyPrompt(page, `${origin}/ai-discovery/`);
     await verifyPrompt(page, prototype);
     assert.deepEqual(errors, []);
+    if (process.env.TECHAI8_STUDIO_FIXTURE_ORIGIN) {
+      await verifyConfiguredStudio(browser, process.env.TECHAI8_STUDIO_FIXTURE_ORIGIN);
+    }
     console.log(`Prompt interaction passed in Hugo and standalone review. Passport/Story parity, ${legacy.length} legacy and sitemap routes, 6 expected 404s and preview isolation passed.`);
   } finally {
     await browser.close();

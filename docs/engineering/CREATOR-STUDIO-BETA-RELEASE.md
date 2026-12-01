@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Done | Hugo Creator Studio，Supabase 认证接入与私有上传，三项数据库迁移和两个 Edge Functions | 注册、登录、找回密码、频道挑战、视频预检、报告访问和 VIP 状态使用真实服务接口。准入默认关闭 |
 | Verified | 隔离 PostgreSQL | 站点 10 个、频道 2 个、第 11 个被拒、同频道两账号共享、幂等、未验证用户、UTC、租约与重试、RLS、审核和清理后才向本人交付、COMPED 与撤销 |
-| Verified | Hugo 本地构建与回归 | production、preview、worldview 产物通过 Channel3 构建检查。Chromium 60 个响应式检查、20 个 axe A/AA 检查、10 个文本缩放检查，以及旧路由、Sitemap、提示词和 Passport/Story |
+| Verified | Hugo 本地构建与回归 | production、preview、worldview 产物通过 Channel3 构建检查。Chromium 60 个响应式检查、20 个 axe A/AA 检查、10 个文本缩放检查，以及已配置登录界面的 390px 检查、旧路由、Sitemap、提示词和 Passport/Story。认证界面检查未发送 Auth 请求 |
 | Verified | VPS 依赖及隔离媒体夹具 | OpenMontage 固定提交 `08e2151fa02de28a5d6a312b3d575692bf147ad7`，PostgreSQL 可用，Antigravity CLI 报告 `1.5.20`。合成媒体处理和清理见下表 |
 | Pending Validation | 托管 Supabase、Edge 与浏览器认证 | 需要隔离项目、Turnstile、邮件、YouTube 元数据配额，以及测试和生产的回调与 Secret |
 | Pending Validation | Antigravity 视频输入 | VPS 隔离账户的 ACP v1 握手完成。CLI 宣告 image 和 embedded context，未宣告 audio 或 video。实际视频附件、模型回合、额度和八维结果仍待受控实测 |
